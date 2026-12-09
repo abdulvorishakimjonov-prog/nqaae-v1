@@ -1,0 +1,275 @@
+@use '../config/mixins' as *;
+
+// Figma "main v1", first screen (1920 x 1080): the clip fills the screen, the header lies on it.
+//   title block  : 306px from the top (emblem + badge, 78px uppercase title)
+//   bottom row   : platforms on the left, the text and the button on the right (ends at 902px)
+//   memberships  : a white 20% line 44px lower, then "A'zolik" and the logos, 44px from the bottom
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: max(100svh, 760px);
+    overflow: hidden;
+    color: white;
+    background: #0B1A2E;
+
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        // Figma: #001534 at 20% over the clip
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 21, 52, .2);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &-container {
+        display: flex;
+        flex-direction: column;
+        padding-top: 306px;
+        padding-bottom: 44px;
+
+        @include devices(lg) {
+            padding-top: 220px;
+        }
+
+        @include devices(md) {
+            padding-top: 180px;
+        }
+
+        @include devices(sm) {
+            padding-top: 150px;
+            padding-bottom: 32px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 804px;
+    }
+
+    &-badge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 444px;
+        text-transform: uppercase;
+        @include font($size: 18px);
+
+        img {
+            flex: none;
+            width: 46px;
+            height: 46px;
+        }
+
+        @include devices(sm) {
+            font-size: 14px;
+
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+
+    &-title {
+        text-transform: uppercase;
+        @include font($size: 78px, $weight: 600, $line-height: 1.2);
+
+        @include devices(lg) {
+            font-size: 64px;
+        }
+
+        @include devices(md) {
+            font-size: 52px;
+        }
+
+        @include devices(sm) {
+            font-size: 34px;
+        }
+    }
+
+    &-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-top: auto;
+        padding-top: 64px;
+
+        @include devices(xl) {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+        }
+    }
+
+    &-platforms {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+        max-width: 100%;
+
+        &-title {
+            @include font($size: 16px);
+        }
+
+        &-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 11px; // room for the "Tez kunda" badge above the last link
+            margin-top: -11px;
+
+            @include devices(sm) {
+                gap: 10px;
+            }
+        }
+    }
+
+    // Glass link (Figma: white 20% + 10px blur, white 15% border, radius 12, 48px)
+    &-platform {
+        position: relative;
+        flex: none;
+        gap: 10px;
+        height: 48px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: white;
+        white-space: nowrap;
+        transition: background-color .3s ease, transform .3s ease;
+        @include font($size: 16px);
+
+        img {
+            width: auto;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        &-badge {
+            position: absolute;
+            top: -11px;
+            left: 156px;
+            padding: 2px 4px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 19px;
+            background: var(--main-gradient);
+            white-space: nowrap;
+            @include font($size: 12px);
+        }
+
+        @include devices(sm) {
+            height: 44px;
+            font-size: 14px;
+        }
+    }
+
+    &-about {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        width: 350px;
+
+        @include devices(sm) {
+            width: 100%;
+        }
+    }
+
+    &-text {
+        @include font($size: 18px);
+
+        @include devices(sm) {
+            font-size: 16px;
+        }
+    }
+
+    &-members {
+        display: flex;
+        align-items: center;
+        gap: 101px;
+        margin-top: 44px;
+        padding-top: 44px;
+        border-top: 1px solid rgba(255, 255, 255, .2);
+
+        &-title {
+            flex: none;
+            font-family: onest, sans-serif;
+            @include font($size: 18px);
+        }
+
+        &-track {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+        }
+
+        &-list {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 52px;
+            padding-right: 52px;
+            animation: heroMembers 40s linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        @include devices(md) {
+            gap: 32px;
+            margin-top: 32px;
+            padding-top: 32px;
+        }
+
+        @include devices(sm) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+    }
+
+    &-member {
+        flex: none;
+        width: auto;
+        height: 40px;
+        object-fit: contain;
+        opacity: .6;
+
+        @include devices(sm) {
+            height: 30px;
+        }
+    }
+}
+
+@keyframes heroMembers {
+    to {
+        transform: translateX(-100%);
+    }
+}

@@ -1,0 +1,98 @@
+@use 'config/mixins' as *;
+@use 'config/variables' as *;
+
+* {
+    box-sizing: border-box;
+
+    &::before,
+    &::after {
+        pointer-events: none;
+    }
+}
+
+// Lenis (animations.js) does the smoothing itself; native smooth scroll (also set by
+// bootstrap.css on :root) would ease every scroll position Lenis writes a second time
+html.lenis {
+    scroll-behavior: auto;
+}
+
+// Page background (Figma "main v1"): plain white
+body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: outfit, sans-serif;
+    color: var(--slate900);
+    background-color: white;
+
+    ::selection {
+        background: #23939F;
+        color: white;
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+p,
+a,
+span,
+ul,
+ol,
+li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// inline-flex: icon + text stay aligned, but a link inside running text no longer
+// breaks the line like a block does
+a {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    gap: 4px;
+}
+
+img {
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all .3s ease;
+}
+
+.container {
+    max-width: calc(var(--width-container) + (var(--gutter) * 2));
+    padding: 0 var(--gutter);
+    margin: 0 auto;
+    width: 100%;
+}

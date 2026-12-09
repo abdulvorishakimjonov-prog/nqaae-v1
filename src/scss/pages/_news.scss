@@ -1,0 +1,124 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757406": the main news 536px wide (picture 500px tall), six more in a
+// 3 x 2 grid (pictures 209px). The date / views chips hang over the lower edge of the
+// picture (12px from its left), the title follows.
+.news {
+    &-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 536fr) repeat(3, minmax(0, 352fr));
+        gap: 16px;
+
+        @include devices(lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            row-gap: 24px;
+        }
+
+        @include devices(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include devices(xs) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        min-width: 0;
+        color: var(--slate800);
+
+        &-image {
+            position: relative;
+            flex: none;
+            height: 209px;
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--slate100);
+
+            img {
+                transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+            }
+        }
+
+        &-body {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: -28px;
+            padding: 0 12px;
+        }
+
+        &-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+
+            @include devices(sm) {
+                gap: 8px;
+            }
+        }
+
+        &-title {
+            transition: color .3s ease;
+            @include font($size: 20px, $weight: 500, $line-height: 1.3);
+
+            @include devices(sm) {
+                font-size: 18px;
+            }
+        }
+
+        &:hover {
+            color: var(--slate800);
+        }
+
+        &:hover &-image img {
+            transform: scale(1.06);
+        }
+
+        &:hover &-title {
+            color: #23939F;
+        }
+
+        // the big one: both rows tall, the picture takes what the title leaves
+        &--main {
+            grid-row: span 2;
+
+            @include devices(lg) {
+                grid-row: auto;
+                grid-column: 1 / -1;
+            }
+        }
+
+        &--main &-image {
+            flex: 1;
+            min-height: 500px;
+
+            @include devices(lg) {
+                flex: none;
+                min-height: 0;
+                height: 420px;
+            }
+
+            @include devices(sm) {
+                height: 260px;
+            }
+        }
+
+        &--main &-body {
+            margin-top: -26px;
+        }
+
+        &--main &-title {
+            font-size: 24px;
+
+            @include devices(sm) {
+                font-size: 20px;
+            }
+        }
+    }
+}

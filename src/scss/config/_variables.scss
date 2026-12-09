@@ -1,0 +1,59 @@
+@use "./mixins" as *;
+
+:root {
+    // Figma "color/slate"
+    --slate50: #F8FAFC;
+    --slate100: #F1F5F9;
+    --slate200: #E2E8F0;
+    --slate300: #CAD5E2;
+    --slate500: #62748E;
+    --slate600: #45556C;
+    --slate700: #314158;
+    --slate800: #1D293D;
+    --slate900: #0F172B;
+
+    // Figma "color/blue"
+    --blue500: #2B7FFF;
+    --blue900: #1C398E;
+    --blue950: #162456;
+
+    // Figma "color/teal", "sky", "cyan", "emerald", "red" (icon tiles, bars, video badge)
+    --teal500: #00BBA7;
+    --teal600: #009689;
+    --sky600: #0084D1;
+    --cyan600: #0092B8;
+    --emerald600: #009966;
+    --red700: #C10007;
+
+    // NQAAE brand: the "main_gradient" (teal -> blue, right to left)
+    --main-gradient: linear-gradient(270deg, #19AE8B 0%, #23939F 50%, #3E7BB6 100%);
+    --navy: #162456;
+
+    // the dark blue blocks (regional statistics, footer) and their cards
+    --deep: #163256;
+    --deep-card: #20487C;
+    --deep-inner: #1E4474;
+    --deep-line: rgba(255, 255, 255, .15);
+
+    // Figma "main v1": 1920px frame, content and header 1640px (140px from the edges)
+    --height-top: 40px;
+    --height-header: 82px;
+    --width-container: 1640px;
+    --width-header: 1640px;
+    --gutter: 24px;
+    --section-gap: 132px;
+
+    @include devices(lg) {
+        --section-gap: 104px;
+    }
+
+    @include devices(md) {
+        --height-header: 68px;
+        --section-gap: 80px;
+    }
+
+    @include devices(sm) {
+        --gutter: 16px;
+        --section-gap: 64px;
+    }
+}

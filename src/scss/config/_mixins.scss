@@ -1,0 +1,50 @@
+@use "sass:map";
+
+@for $i from 1 through 3 {
+    .line-clamp-#{$i} {
+        display: -webkit-box;
+        -webkit-line-clamp: $i;
+        line-clamp: $i;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@mixin font($size: 1rem, $weight: 400, $style: normal, $line-height: normal, $letter-spacing: 0) {
+    font-size: $size;
+    font-style: $style;
+    font-weight: $weight;
+    line-height: $line-height;
+    letter-spacing: $letter-spacing;
+}
+
+$device-breakpoints: (
+    xxl: 1712px,
+    xl: 1400px,
+    lg: 1199px,
+    md: 991px,
+    sm: 768px,
+    xs: 574px,
+    xxs: 350px
+);
+
+@mixin devices($breakpoint, $type: "max") {
+    $resolved-breakpoint: $breakpoint;
+
+    @if map.has-key($device-breakpoints, $breakpoint) {
+        $resolved-breakpoint: map.get($device-breakpoints, $breakpoint);
+    }
+
+    @media (max-width: $resolved-breakpoint) {
+        @content;
+    }
+}
+
+// text painted with the brand gradient (Figma "main_gradient" on the second line of the titles)
+@mixin gradient-text {
+    background: var(--main-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}

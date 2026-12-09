@@ -1,0 +1,278 @@
+@use '../config/mixins' as *;
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    padding-bottom: 212px;
+
+    @include devices(md) {
+        padding-bottom: 120px;
+    }
+
+    @include devices(sm) {
+        padding-bottom: 80px;
+    }
+}
+
+// Section heading (Figma: slate label + 42px title, its second part in the brand gradient)
+//   centred:             .section-head
+//   left aligned:        .section-head.section-head--start
+//   on the dark block:   .section-head.section-head--light
+//   48px title (about):  .section-head.section-head--large
+// A head with a text or a button on the right: .section-top > .section-head + .section-aside
+.section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 526px;
+    margin: 0 auto;
+    text-align: center;
+
+    &--start {
+        align-items: flex-start;
+        margin: 0;
+        text-align: left;
+    }
+
+    &--large {
+        max-width: 600px;
+    }
+
+    &--large .section-title {
+        font-size: 48px;
+
+        @include devices(md) {
+            font-size: 36px;
+        }
+
+        @include devices(sm) {
+            font-size: 28px;
+        }
+    }
+
+    &--light .section-label {
+        background: rgba(255, 255, 255, .2);
+        color: white;
+    }
+
+    &--light .section-title {
+        color: white;
+
+        span {
+            background: none;
+            color: rgba(255, 255, 255, .6);
+        }
+    }
+}
+
+.section-label {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--slate100);
+    color: var(--blue900);
+    @include font($size: 16px, $weight: 500);
+}
+
+.section-title {
+    color: var(--slate900);
+    @include font($size: 42px, $weight: 500);
+
+    // the accent always starts on its own line, as in Figma
+    span {
+        display: block;
+        @include gradient-text;
+    }
+
+    @include devices(md) {
+        font-size: 34px;
+    }
+
+    @include devices(sm) {
+        font-size: 28px;
+    }
+}
+
+// When the two don't fit side by side, the right part goes under the head.
+.section-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-bottom: 32px;
+
+    @include devices(md) {
+        margin-bottom: 24px;
+    }
+}
+
+.section-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 485px;
+    color: var(--slate700);
+    @include font($size: 18px);
+
+    @include devices(sm) {
+        font-size: 16px;
+    }
+}
+
+// Button with an arrow tile on the right (Figma: "Agentlik haqida", "Batafsil", "Barchasi").
+//   .btn-arrow                    slate-100 button, dark arrow on a white tile
+//   .btn-arrow.btn-arrow--accent  brand gradient button, gradient arrow on a white tile
+// Hover: the arrow flies out to the top right and a copy flies in from the bottom left;
+// the slate button fills with deep blue from the arrow tile, the accent one gets a light sweep.
+.btn-arrow {
+    --btn-ease: cubic-bezier(.65, 0, .35, 1);
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    gap: 14px;
+    padding: 4px 4px 4px 16px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--slate100);
+    color: var(--slate900);
+    white-space: nowrap;
+    transition: color .35s ease .05s, box-shadow .4s ease, scale .2s ease;
+    @include font($size: 16px, $line-height: 24px);
+
+    // deep-blue fill, a circle growing from the arrow tile
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--deep);
+        clip-path: circle(0 at calc(100% - 24px) 50%);
+        transition: clip-path .55s var(--btn-ease);
+    }
+
+    &-icon {
+        position: relative;
+        display: flex;
+        padding: 8px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
+
+        img,
+        &::after {
+            width: 24px;
+            height: 24px;
+            transition: translate .45s var(--btn-ease);
+        }
+
+        // the copy that comes in from the bottom left
+        &::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: url("../images/icon-arrow-dark.svg") center / 24px no-repeat;
+            translate: -40px 40px;
+        }
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: white;
+
+        &::before {
+            clip-path: circle(150% at calc(100% - 24px) 50%);
+        }
+    }
+
+    &:hover &-icon,
+    &:focus-visible &-icon {
+        img {
+            translate: 40px -40px;
+        }
+
+        &::after {
+            translate: 0 0;
+        }
+    }
+
+    &:active {
+        scale: .97;
+    }
+
+    &--accent {
+        background: var(--main-gradient);
+        color: white;
+
+        // a light band that runs over the gradient
+        &::before {
+            inset: 0 auto 0 0;
+            width: 60%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+            clip-path: none;
+            translate: -110% 0;
+            transition: translate .7s var(--btn-ease);
+        }
+
+        &:hover,
+        &:focus-visible {
+            box-shadow: 0 10px 28px rgba(35, 147, 159, .4);
+
+            &::before {
+                clip-path: none;
+                translate: 190% 0;
+            }
+        }
+    }
+
+    &--accent &-icon {
+        box-shadow: 0 2px 3px rgba(144, 161, 185, .5);
+
+        &::after {
+            background-image: url("../images/icon-arrow-gradient.svg");
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &::before,
+        &-icon img,
+        &-icon::after {
+            transition: none;
+        }
+    }
+}
+
+// Date / views chip (news and video cards)
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--slate200);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
+    color: var(--slate600);
+    white-space: nowrap;
+    @include font($size: 16px, $line-height: 1.4);
+
+    img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+// Dropdown menus (language switch, regions filter): same white card for both
+.dropdown-menu {
+    min-width: 200px;
+    padding: 6px;
+    border: 1px solid var(--slate200);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 43, .12);
+}

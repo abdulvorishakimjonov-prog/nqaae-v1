@@ -1,0 +1,343 @@
+@use "sass:math";
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757353": head (title on the left, text + button on the right), then two
+// slate-100 cards 505px tall: digital platforms (600px) and educational organisations (1024px).
+
+// the platforms scheme is drawn on a 600 x 505 card: s(px) turns a Figma px into a share of
+// the scheme width (container query units), so every piece keeps its place at any size
+@function s($px) {
+    @return math.div($px, 6) * 1cqw;
+}
+
+.about {
+    &-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 600fr) minmax(0, 1024fr);
+        gap: 16px;
+
+        // below 1400 the organisations need the full width (three cards in a row)
+        @include devices(xl) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: var(--slate100);
+
+        &-title {
+            position: relative;
+            z-index: 1;
+            padding: 20px 20px 0;
+            color: var(--slate900);
+            @include font($size: 24px, $weight: 500);
+
+            @include devices(sm) {
+                font-size: 20px;
+            }
+        }
+    }
+
+    &-platforms {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 505px;
+
+        @include devices(xl) {
+            min-height: 0;
+        }
+    }
+
+    // ---- scheme
+    &-scheme {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        margin: auto auto 0;
+        aspect-ratio: 600 / 437; // the card below its title row (505 - 68)
+        container-type: inline-size;
+
+        > * {
+            position: absolute;
+        }
+
+        &-photo {
+            top: 0;
+            left: s(20);
+            width: s(560);
+            height: s(417);
+            overflow: hidden;
+            border-radius: 14px;
+
+            img {
+                position: absolute;
+                top: -41.03%;
+                left: -31.5%;
+                width: 175.76%;
+                max-width: none;
+                height: 149.62%;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, .15);
+            }
+        }
+
+        // wires (inline svg over the whole scheme): a white 2px line and the light piece, which
+        // main.js builds from slices of the same path (see initWireLights)
+        &-wires {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        &-wire {
+            path {
+                fill: none;
+            }
+
+            &-line {
+                stroke: white;
+                stroke-width: 2;
+            }
+
+            // every slice is a dash of the wire; main.js moves the dash offset
+            &-light path {
+                stroke-width: 2;
+            }
+
+            &-light--glow path {
+                stroke-width: 3;
+            }
+        }
+
+        &-glass {
+            top: s(40);
+            left: s(244);
+            width: s(112);
+            height: s(100);
+            border-radius: s(18.1);
+            background: rgba(255, 255, 255, .2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        &-logo {
+            top: s(47);
+            left: s(252);
+            padding: s(6.79);
+            border-radius: s(18.1);
+            background: var(--main-gradient);
+            box-shadow: 0 0 24px rgba(25, 174, 139, .35);
+
+            &-in {
+                display: flex;
+                padding: s(11.32);
+                border: 1px solid rgba(255, 255, 255, .5);
+                border-radius: s(11.32);
+                background: var(--main-gradient);
+            }
+
+            img {
+                width: s(58);
+                height: s(47.5);
+            }
+        }
+
+        // the white brackets the wires end in, over each tile
+        &-cap {
+            width: s(30);
+            height: s(20);
+            border: 2px solid white;
+            border-bottom: 0;
+            border-radius: 6px 6px 0 0;
+
+            &--1 {
+                top: s(221);
+                left: s(79);
+            }
+
+            &--2 {
+                top: s(282);
+                left: s(225);
+            }
+
+            &--3 {
+                top: s(282);
+                left: s(345);
+            }
+
+            &--4 {
+                top: s(221);
+                left: s(491);
+            }
+        }
+
+        &-tile {
+            display: flex;
+            width: s(76);
+            height: s(76);
+            padding: s(2.11);
+            border-radius: s(12.67);
+            background: white;
+            transition: transform .3s ease, box-shadow .3s ease;
+
+            &-in {
+                display: flex;
+                flex: 1;
+                align-items: center;
+                justify-content: center;
+                border: s(2.11) solid var(--slate200);
+                border-radius: s(10.56);
+            }
+
+            img {
+                width: auto;
+                height: s(33.78);
+                object-fit: contain;
+            }
+
+            &--1 {
+                top: s(241);
+                left: s(56);
+            }
+
+            &--2 {
+                top: s(302);
+                left: s(202);
+            }
+
+            &--3 {
+                top: s(302);
+                left: s(322);
+
+                img {
+                    height: s(25.45);
+                }
+            }
+
+            &--4 {
+                top: s(241);
+                left: s(468);
+
+                img {
+                    height: s(35.11);
+                }
+            }
+
+            &:hover {
+                box-shadow: 0 8px 20px rgba(15, 23, 43, .25);
+                transform: translateY(-3px);
+            }
+        }
+    }
+
+    // ---- organisations
+    &-orgs-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 300fr) minmax(0, 326fr) minmax(0, 326fr);
+        grid-auto-rows: minmax(200px, auto);
+        gap: 17px 16px;
+        padding: 18px 20px 20px;
+
+        @include devices(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: auto;
+        }
+
+        @include devices(xs) {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 20px 12px 12px;
+        }
+    }
+}
+
+// Organisation card (Figma: white, radius 14, 16px padding; icon tile + title over a line,
+// text, "Batafsil" at the bottom)
+.org-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: white;
+    transition: box-shadow .3s ease;
+
+    &:hover {
+        box-shadow: 0 12px 32px rgba(15, 23, 43, .08);
+    }
+
+    &--tall {
+        grid-row: span 2;
+
+        @include devices(md) {
+            grid-row: auto;
+            grid-column: 1 / -1;
+        }
+    }
+
+    &-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--slate200);
+    }
+
+    &--tall &-head {
+        flex-direction: column;
+        align-items: flex-start;
+
+        @include devices(md) {
+            flex-direction: row;
+            align-items: center;
+        }
+    }
+
+    &-icon {
+        display: flex;
+        flex: none;
+        padding: 10px;
+        border-radius: 12px;
+        background: var(--org-color, var(--teal600));
+
+        img {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    &-title {
+        max-width: 229px;
+        color: var(--blue900);
+        @include font($size: 20px, $weight: 500);
+
+        @include devices(sm) {
+            font-size: 18px;
+        }
+    }
+
+    &-text {
+        color: var(--slate600);
+        @include font($size: 18px);
+
+        @include devices(sm) {
+            font-size: 16px;
+        }
+    }
+
+    .btn-arrow {
+        margin-top: auto;
+    }
+}

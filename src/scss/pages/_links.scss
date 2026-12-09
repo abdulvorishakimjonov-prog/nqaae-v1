@@ -1,0 +1,79 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757395": centred head, four cards in a row
+.links {
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+
+        @include devices(lg) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include devices(xs) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+// slate-100 card, radius 24, 20px padding: a white 74px tile with the emblem, the name
+// (20px) and the address chip
+.link-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--slate100);
+    color: var(--slate900);
+    transition: background-color .3s ease, box-shadow .3s ease;
+
+    &-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 74px;
+        height: 74px;
+        border-radius: 12px;
+        background: white;
+
+        img {
+            width: 86%;
+            height: 86%;
+            object-fit: contain;
+        }
+    }
+
+    &-title {
+        @include font($size: 20px, $line-height: 1.4);
+
+        @include devices(sm) {
+            font-size: 18px;
+        }
+    }
+
+    &-url {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: white;
+        color: var(--blue500);
+        @include font($size: 16px);
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    &:hover {
+        color: var(--slate900);
+        background: var(--slate200);
+    }
+}

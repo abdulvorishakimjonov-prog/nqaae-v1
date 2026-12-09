@@ -1,0 +1,133 @@
+@use '../config/mixins' as *;
+
+// Figma "Frame 1948757368": slate-100 band (100px above and below), centred head, then two
+// rows of white logo cards (280 x 150, radius 16, 16px apart) that run without end:
+// the first to the left, the second to the right (Figma motion: 1024px in 10s, linear).
+.partners {
+    padding: 100px 0;
+    background: var(--slate100);
+
+    @include devices(md) {
+        padding: 64px 0;
+    }
+
+    .section-label {
+        background: white;
+        box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
+    }
+
+    &-rows {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 32px;
+        overflow: hidden;
+
+        // slate fades at both ends (Figma: 140px)
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 1;
+            width: 140px;
+            background: linear-gradient(90deg, var(--slate100) 0%, rgba(241, 245, 249, 0) 100%);
+
+            @include devices(sm) {
+                width: 48px;
+            }
+        }
+
+        &::before {
+            left: 0;
+        }
+
+        &::after {
+            right: 0;
+            scale: -1 1;
+        }
+    }
+
+    &-track {
+        display: flex;
+        width: max-content;
+    }
+
+    // one set: 10 cards x 296px = 2960px, at Figma's 102.4px/s
+    &-list {
+        display: flex;
+        flex: none;
+        gap: 16px;
+        padding-right: 16px;
+        animation: partnersRun 29s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    &-row--reverse &-list {
+        animation-direction: reverse;
+    }
+
+    &-rows:hover &-list {
+        animation-play-state: paused;
+    }
+}
+
+.partner-card {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: white;
+
+    img {
+        width: 230px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    // GIZ: the Figma crop of the wide picture (230 x 61 window)
+    &-crop {
+        position: relative;
+        width: 230px;
+        height: 61px;
+        overflow: hidden;
+
+        img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 111.11%;
+            max-width: none;
+            height: 132.79%;
+        }
+    }
+
+    @include devices(sm) {
+        width: 220px;
+        height: 118px;
+
+        img {
+            width: 180px;
+        }
+
+        &-crop {
+            width: 180px;
+            height: 48px;
+        }
+    }
+}
+
+@keyframes partnersRun {
+    to {
+        transform: translateX(-100%);
+    }
+}

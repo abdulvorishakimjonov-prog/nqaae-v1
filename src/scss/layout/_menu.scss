@@ -1,0 +1,348 @@
+@use '../config/mixins' as *;
+
+// Mobile menu (below 1200px): Bootstrap offcanvas from the right, floating 12px from the edges.
+// Built from the page's own parts: the head is the white header bar (logo + slate tile), the
+// links sit over slate lines with an arrow tile (as in .btn-arrow) that turns into the brand
+// gradient, then slate-100 cards (radius 24) with white tiles inside, as in "Agentlik haqida".
+.mobile-menu {
+    --bs-offcanvas-width: min(440px, calc(100vw - 24px));
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 24px 48px rgba(15, 23, 43, .16);
+    color: var(--slate900);
+
+    // Bootstrap: top/right 0 and translateX(100%); here 12px from the edges,
+    // so it goes 24px further to leave the screen completely
+    &.offcanvas-end {
+        top: 12px;
+        right: 12px;
+        border: none;
+        transform: translateX(calc(100% + 24px));
+    }
+
+    &.showing,
+    &.show:not(.hiding) {
+        transform: none;
+    }
+
+    // as the header bar: 16px around, 48px tiles
+    &-head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 16px 16px 20px;
+        border-bottom: 1px solid var(--slate200);
+    }
+
+    &-logo {
+        gap: 9px;
+
+        img {
+            width: auto;
+            height: 44px;
+            object-fit: contain;
+
+            &:last-child {
+                height: 25px;
+            }
+        }
+
+        @include devices(xs) {
+            img {
+                height: 36px;
+
+                &:last-child {
+                    height: 20px;
+                }
+            }
+        }
+    }
+
+    // the language switch tile of the white header
+    &-close {
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--slate100);
+        color: var(--slate800);
+        transition: background-color .3s ease, transform .3s ease;
+
+        &:hover {
+            background: var(--slate200);
+            transform: rotate(90deg);
+        }
+    }
+
+    &-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        overflow-y: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        @include devices(xxs) {
+            padding: 16px;
+        }
+    }
+
+    &-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+    }
+
+    &-link {
+        width: 100%;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--slate200);
+        color: var(--slate900);
+        transition: color .3s ease;
+        @include font($size: 20px, $weight: 500, $line-height: 1.3);
+
+        &:hover {
+            color: #23939F;
+        }
+
+        @include devices(xxs) {
+            font-size: 18px;
+        }
+    }
+
+    &-list li:last-child &-link {
+        border-bottom: none;
+    }
+
+    // slate tile with the dark arrow; on hover the brand gradient, and the arrow flies out to
+    // the top right while a white copy flies in from the bottom left (as in .btn-arrow)
+    &-arrow {
+        position: relative;
+        display: flex;
+        flex: none;
+        margin-left: auto;
+        padding: 8px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--slate100);
+        transition: background-color .3s ease;
+
+        img,
+        &::after {
+            width: 20px;
+            height: 20px;
+            transition: translate .45s cubic-bezier(.65, 0, .35, 1);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: url("../images/icon-arrow-dark.svg") center / 20px no-repeat;
+            filter: brightness(0) invert(1);
+            translate: -36px 36px;
+        }
+    }
+
+    &-link:hover &-arrow {
+        background: var(--main-gradient);
+
+        img {
+            translate: 36px -36px;
+        }
+
+        &::after {
+            translate: 0 0;
+        }
+    }
+
+    // slate-100 card (as the about cards)
+    &-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 24px;
+        background: var(--slate100);
+
+        @include devices(xxs) {
+            padding: 12px;
+            border-radius: 20px;
+        }
+    }
+
+    &-title {
+        color: var(--slate900);
+        @include font($size: 18px, $weight: 500);
+    }
+
+    // the four platforms, two in a row: white tiles with a slate line (as the org cards)
+    &-platforms {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+
+        @include devices(xxs) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-platform {
+        position: relative;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--slate200);
+        border-radius: 14px;
+        background: white;
+        color: var(--slate900);
+        transition: border-color .3s ease, transform .3s ease;
+        @include font($size: 15px, $weight: 500, $line-height: 1.3);
+
+        img {
+            width: auto;
+            height: 24px;
+        }
+
+        &:hover {
+            border-color: #9ED8CB;
+            color: var(--slate900);
+            transform: translateY(-2px);
+        }
+
+        // the hero's "Tez kunda" pill
+        &-badge {
+            position: absolute;
+            top: -9px;
+            right: 10px;
+            padding: 2px 6px;
+            border-radius: 19px;
+            background: var(--main-gradient);
+            color: white;
+            white-space: nowrap;
+            @include font($size: 12px);
+        }
+    }
+
+    // white tile; the icon in a dark blue tile, as in the footer
+    &-contact {
+        gap: 12px;
+        padding: 8px 12px 8px 8px;
+        border: 1px solid var(--slate200);
+        border-radius: 14px;
+        background: white;
+        color: var(--slate900);
+        transition: border-color .3s ease;
+        @include font($size: 16px, $weight: 500);
+
+        &-icon {
+            display: flex;
+            flex: none;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--deep);
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            span {
+                color: var(--slate600);
+                @include font($size: 13px);
+            }
+        }
+
+        &:hover {
+            border-color: #9ED8CB;
+            color: var(--slate900);
+        }
+    }
+
+    &-socials {
+        display: flex;
+        gap: 8px;
+        padding-top: 4px;
+    }
+
+    &-social {
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--deep);
+        transition: background-color .3s ease, transform .3s ease;
+
+        // the icons are exported upside down (as in the footer)
+        img {
+            width: 24px;
+            height: 24px;
+            scale: 1 -1;
+        }
+
+        &:hover {
+            background: var(--deep-card);
+            transform: translateY(-2px);
+        }
+    }
+
+    // items come in one after another once the panel opens
+    &-list li,
+    &-card {
+        opacity: 0;
+        transform: translateX(24px);
+        transition: opacity .5s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+        transition-delay: calc(.1s + var(--i) * 50ms);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    &.show &-list li,
+    &.showing &-list li,
+    &.show &-card,
+    &.showing &-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// the page behind: dark blue, blurred
+.offcanvas-backdrop {
+    background-color: var(--deep);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    &.show {
+        opacity: .4;
+    }
+}

@@ -1,0 +1,146 @@
+<section class="about">
+    <div class="container">
+        <div class="section-top">
+            <div class="section-head section-head--start section-head--large">
+                <p class="section-label">Agentlik haqida</p>
+                <h2 class="section-title">Ta’lim sifatini ta’minlash <span>barqaror taraqqiyot asosi</span></h2>
+            </div>
+            <div class="section-aside">
+                <p>O‘zbekiston Respublikasi Prezidentining 2025-yil 8-sentabrdagi PQ-275-son qarori asosida tashkil
+                    etilgan, mamlakat ta’lim tizimida sifatni ta’minlash, baholash va akkreditatsiya jarayonlarini xalqaro
+                    standartlar asosida</p>
+                <a href="#" class="btn-arrow btn-arrow--accent">
+                    Agentlik haqida
+                    <span class="btn-arrow-icon"><img src="@/images/icon-arrow-gradient.svg" width="24" height="24" alt=""></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="about-grid">
+            <!-- Digital platforms (Figma "Frame 1948757249", 600 x 505): the building, the agency logo
+                 and four platforms joined to it by white wires. Every piece keeps its Figma place
+                 (in % of the 600 x 505 card), so the scheme scales with the card. -->
+            <div class="about-card about-platforms">
+                <h3 class="about-card-title">Raqamli ta’lim platformalari</h3>
+                <div class="about-scheme">
+                    <span class="about-scheme-photo"><img src="@/images/about-building.png" alt="Agentlik binosi"></span>
+
+                    <!-- white wires from the logo to the platforms (drawn in the 600 x 437 scheme box,
+                         each path goes from the logo outwards). main.js lays the Figma light piece
+                         (52 long, gradient + blur) on every wire as thin slices of the path itself,
+                         so the light bends round the corners and runs into the platform cap. -->
+                    <svg class="about-scheme-wires" viewBox="0 0 600 437" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <filter id="aboutWireBlur" x="-40%" y="-10%" width="180%" height="120%">
+                                <feGaussianBlur stdDeviation="2.5"/>
+                                <feComponentTransfer>
+                                    <feFuncA type="linear" slope="3"/>
+                                </feComponentTransfer>
+                            </filter>
+                        </defs>
+                        <g class="about-scheme-wire" transform="translate(93 91.5)">
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                        </g>
+                        <g class="about-scheme-wire" transform="translate(507.5 91.5) scale(-1 1)">
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                        </g>
+                        <g class="about-scheme-wire" transform="translate(239 133)">
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                        </g>
+                        <g class="about-scheme-wire" transform="translate(360.5 133) scale(-1 1)">
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                        </g>
+                    </svg>
+
+                    <span class="about-scheme-glass" aria-hidden="true"></span>
+                    <span class="about-scheme-logo">
+                        <span class="about-scheme-logo-in">
+                            <img src="@/images/logo-mark-white.svg" width="58" height="48" alt="NQAAE">
+                        </span>
+                    </span>
+
+                    <span class="about-scheme-cap about-scheme-cap--1" aria-hidden="true"></span>
+                    <span class="about-scheme-cap about-scheme-cap--2" aria-hidden="true"></span>
+                    <span class="about-scheme-cap about-scheme-cap--3" aria-hidden="true"></span>
+                    <span class="about-scheme-cap about-scheme-cap--4" aria-hidden="true"></span>
+
+                    <a href="#" class="about-scheme-tile about-scheme-tile--1" title="Milliy Malakalar Reestri">
+                        <span class="about-scheme-tile-in"><img src="@/images/platform-qualifications.svg" width="34" height="34" alt="Milliy Malakalar Reestri"></span>
+                    </a>
+                    <a href="#" class="about-scheme-tile about-scheme-tile--2" title="Milliy reyting platformasi">
+                        <span class="about-scheme-tile-in"><img src="@/images/platform-rating.svg" width="34" height="34" alt="Milliy reyting platformasi"></span>
+                    </a>
+                    <a href="#" class="about-scheme-tile about-scheme-tile--3" title="BSI platformasi">
+                        <span class="about-scheme-tile-in"><img src="@/images/platform-bsi.svg" width="47" height="25" alt="BSI platformasi"></span>
+                    </a>
+                    <a href="#" class="about-scheme-tile about-scheme-tile--4" title="Akkreditatsiya platformasi">
+                        <span class="about-scheme-tile-in"><img src="@/images/platform-accreditation.svg" width="44" height="35" alt="Akkreditatsiya platformasi"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Educational organisations (Figma "Frame 1948757352" right card, 1024 x 505):
+                 a tall card on the left and four cards in a 2 x 2 grid -->
+            <div class="about-card about-orgs">
+                <h3 class="about-card-title">Ta’lim tashkilotlari</h3>
+                <div class="about-orgs-grid">
+                    <article class="org-card org-card--tall">
+                        <div class="org-card-head">
+                            <span class="org-card-icon" style="--org-color: var(--teal600)"><img src="@/images/stats-icon-2.svg" width="28" height="28" alt=""></span>
+                            <h4 class="org-card-title">Oliy ta’lim tashkilotlari</h4>
+                        </div>
+                        <p class="org-card-text">Universitet va institutlarning akkreditatsiya va milliy reyting natijalari.</p>
+                        <a href="#" class="btn-arrow">
+                            Batafsil
+                            <span class="btn-arrow-icon"><img src="@/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                        </a>
+                    </article>
+                    <article class="org-card">
+                        <div class="org-card-head">
+                            <span class="org-card-icon" style="--org-color: var(--sky600)"><img src="@/images/stats-icon-1.svg" width="28" height="28" alt=""></span>
+                            <h4 class="org-card-title">O‘rta maxsus tashkilotlar</h4>
+                        </div>
+                        <p class="org-card-text">Akademik litseylar reyestri.</p>
+                        <a href="#" class="btn-arrow">
+                            Batafsil
+                            <span class="btn-arrow-icon"><img src="@/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                        </a>
+                    </article>
+                    <article class="org-card">
+                        <div class="org-card-head">
+                            <span class="org-card-icon" style="--org-color: var(--blue500)"><img src="@/images/stats-icon-4.svg" width="28" height="28" alt=""></span>
+                            <h4 class="org-card-title">Kasbiy ta’lim tashkilotlari</h4>
+                        </div>
+                        <p class="org-card-text">Texnikum va kollejlar reyestri.</p>
+                        <a href="#" class="btn-arrow">
+                            Batafsil
+                            <span class="btn-arrow-icon"><img src="@/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                        </a>
+                    </article>
+                    <article class="org-card">
+                        <div class="org-card-head">
+                            <span class="org-card-icon" style="--org-color: var(--emerald600)"><img src="@/images/stats-icon-5.svg" width="28" height="28" alt=""></span>
+                            <h4 class="org-card-title">Malaka oshirish va qayta tayyorlash tashkilotlari</h4>
+                        </div>
+                        <p class="org-card-text">Malaka oshirish markazlari.</p>
+                        <a href="#" class="btn-arrow">
+                            Batafsil
+                            <span class="btn-arrow-icon"><img src="@/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                        </a>
+                    </article>
+                    <article class="org-card">
+                        <div class="org-card-head">
+                            <span class="org-card-icon" style="--org-color: var(--cyan600)"><img src="@/images/stats-icon-3.svg" width="28" height="28" alt=""></span>
+                            <h4 class="org-card-title">Oliy ta’limdan keyingi ta’lim tashkilotlari</h4>
+                        </div>
+                        <p class="org-card-text">Doktorantura va ilmiy kengashlar.</p>
+                        <a href="#" class="btn-arrow">
+                            Batafsil
+                            <span class="btn-arrow-icon"><img src="@/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

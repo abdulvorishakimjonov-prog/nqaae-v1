@@ -1,0 +1,376 @@
+@use '../config/mixins' as *;
+
+// Figma "main v1": the header lies over the hero video.
+//   top bar  (Figma "Frame 30"): 16px from the top, 24px tall, white text and icons
+//   glass bar (Figma "Frame 1948756877"): 16px below, 1640 x 82, white 10% + 30px blur, radius 16
+// Fixed; once the page is scrolled (main.js adds .is-scrolled) the top bar slides away and
+// the bar turns into Figma's white variant (dark links, dark logo text, slate tiles), so it
+// stays readable over the white sections.
+.header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px var(--gutter) 0;
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+
+    > * {
+        width: 100%;
+        max-width: var(--width-header);
+        margin: 0 auto;
+    }
+
+    &.is-scrolled {
+        transform: translateY(calc(-1 * var(--height-top)));
+    }
+
+    // ---- top bar
+    &-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        height: 24px;
+        color: white;
+        transition: opacity .3s ease;
+
+        &-contacts,
+        &-side,
+        &-tools,
+        &-socials {
+            display: flex;
+            align-items: center;
+        }
+
+        &-contacts {
+            gap: 13px;
+        }
+
+        &-side {
+            gap: 30px;
+        }
+
+        &-tools {
+            gap: 20px;
+            padding-right: 30px;
+            border-right: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        &-socials {
+            gap: 20px;
+
+            // the icons are exported upside down (Figma flips them back: scale-y -1)
+            img {
+                scale: 1 -1;
+            }
+        }
+
+        &-link {
+            color: white;
+            white-space: nowrap;
+            @include font($size: 16px, $line-height: 24px);
+
+            img {
+                width: 20px;
+                height: 20px;
+            }
+
+            &:hover {
+                color: white;
+                opacity: .8;
+            }
+        }
+
+        &-icon {
+            display: flex;
+            gap: 0;
+            transition: opacity .3s ease, transform .3s ease;
+
+            img {
+                width: 24px;
+                height: 24px;
+            }
+
+            &:hover {
+                opacity: .8;
+                transform: translateY(-2px);
+            }
+        }
+
+        @include devices(md) {
+            &-tools {
+                display: none;
+            }
+        }
+
+        @include devices(sm) {
+            &-socials,
+            &-contacts a:last-child {
+                display: none;
+            }
+        }
+    }
+
+    &.is-scrolled &-top {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    // ---- glass bar
+    &-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        height: var(--height-header);
+        padding: 16px 16px 16px 20px;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .1);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        transition: background-color .4s ease, box-shadow .4s ease;
+
+        @include devices(md) {
+            padding: 10px 10px 10px 14px;
+            border-radius: 14px;
+        }
+
+        @include devices(xxs) {
+            gap: 8px;
+            padding-left: 12px;
+        }
+    }
+
+    &.is-scrolled &-bar {
+        border-color: var(--slate100);
+        background: white;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .04), 0 12px 32px rgba(15, 23, 43, .06);
+    }
+
+    &-logo {
+        flex: none;
+        gap: 9px;
+
+        img {
+            width: auto;
+            object-fit: contain;
+        }
+
+        &-mark {
+            height: 44px;
+        }
+
+        &-text {
+            height: 25px;
+
+            // the dark text replaces the white one on the white bar
+            &--dark {
+                display: none;
+            }
+        }
+
+        @include devices(md) {
+            &-mark {
+                height: 36px;
+            }
+
+            &-text {
+                height: 20px;
+            }
+        }
+    }
+
+    &-menu {
+        display: flex;
+        align-items: center;
+        gap: 52px;
+
+        @include devices(xxl) {
+            gap: 32px;
+        }
+
+        @include devices(xl) {
+            gap: 20px;
+        }
+
+        @include devices(lg) {
+            display: none;
+        }
+    }
+
+    &.is-scrolled &-logo-text--light {
+        display: none;
+    }
+
+    &.is-scrolled &-logo-text--dark {
+        display: block;
+    }
+
+    &-menu-link {
+        color: white;
+        white-space: nowrap;
+        transition: color .3s ease;
+        @include font($size: 18px, $line-height: 24px);
+
+        &:hover {
+            color: #7FE3CB;
+        }
+
+        @include devices(xl) {
+            font-size: 16px;
+        }
+    }
+
+    &.is-scrolled &-menu-link {
+        color: var(--slate900);
+
+        &:hover {
+            color: #23939F;
+        }
+    }
+
+    &-actions {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 12px;
+
+        @include devices(xxs) {
+            gap: 8px;
+        }
+    }
+
+    // three lines that turn into a cross while the menu is open
+    &-burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 48px;
+        height: 48px;
+        padding: 0 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .1);
+        transition: background-color .3s ease;
+
+        span {
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: white;
+            transition: transform .3s ease, opacity .3s ease, background-color .3s ease;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, .2);
+        }
+
+        .is-scrolled & {
+            background: var(--slate100);
+
+            span {
+                background: var(--slate800);
+            }
+
+            &:hover {
+                background: var(--slate200);
+            }
+        }
+
+        &[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        &[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        &[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @include devices(lg) {
+            display: flex;
+        }
+    }
+}
+
+// Language switch (Figma "Frame 25"): white 10% tile, flag + name + chevron, white text
+.lang {
+    &-toggle {
+        flex: none;
+        gap: 6px;
+        height: 48px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .1);
+        color: white;
+        transition: background-color .3s ease, color .3s ease;
+        @include font($size: 16px, $line-height: 24px);
+
+        &:hover {
+            background: rgba(255, 255, 255, .2);
+        }
+
+        // white header bar: slate tile, dark text (Figma "Frame 25" of the white variant)
+        .is-scrolled & {
+            background: var(--slate100);
+            color: var(--slate800);
+
+            &:hover {
+                background: var(--slate200);
+            }
+        }
+
+        @include devices(xxs) {
+            padding: 8px;
+        }
+    }
+
+    &-flag {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+    }
+
+    &-chevron {
+        width: 20px;
+        height: 20px;
+        transition: transform .3s ease;
+    }
+
+    &-toggle[aria-expanded="true"] &-chevron {
+        transform: rotate(180deg);
+    }
+
+    // only the flag where the eight links leave no room (1200–1400px) and on phones
+    &-text {
+        @media (min-width: 1200px) and (max-width: 1400px) {
+            display: none;
+        }
+
+        @include devices(xs) {
+            display: none;
+        }
+    }
+
+    &-item {
+        display: flex;
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: var(--slate800);
+        @include font($size: 16px, $line-height: 24px);
+
+        &:hover,
+        &.is-active {
+            background: var(--slate100);
+            color: var(--slate900);
+        }
+    }
+}
