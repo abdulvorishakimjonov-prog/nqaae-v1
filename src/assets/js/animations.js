@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---- 6. section heads and cards fade up in a stagger ----
     const cards = $$([
         '.section-head', '.section-aside', '.quote-card', '.about-card', '.regions-card',
-        '.regions-table', '.regions-accr', '.news-card', '.video-card', '.link-card',
+        '.regions-table', '.regions-accr', '.unis-card', '.news-card', '.video-card', '.link-card',
     ].join(','));
     if (cards.length) {
         gsap.set(cards, { autoAlpha: 0, y: 48 });
@@ -142,6 +142,17 @@ document.addEventListener('DOMContentLoaded', () => {
         stagger: .04,
         clearProps: 'width',
         scrollTrigger: { trigger: '.regions-table', start: 'top 85%', once: true },
+    });
+
+    // the top 20 rating bars too (the first tab; the others grow when picked, see regions.js)
+    const uniBars = $$('.unis-list:not([hidden]) .unis-item-bar span');
+    if (uniBars.length) gsap.from(uniBars, {
+        scaleX: 0,
+        duration: 1.2,
+        ease: 'expo.out',
+        stagger: .04,
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '.unis-card', start: 'top 80%', once: true },
     });
 
     // ---- 7. header links: text rolls up on hover, a copy comes in from below ----

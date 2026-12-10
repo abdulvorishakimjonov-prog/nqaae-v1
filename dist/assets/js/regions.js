@@ -75,3 +75,49 @@
         root.dataset.type = item.dataset.type;
     }));
 })();
+
+/* Home: top 20 universities. The subject tabs show their own list (the others hidden); the
+   rating bars of the new list grow from nothing. Arrow keys move between the tabs. */
+(() => {
+    const root = document.querySelector('[data-unis]');
+    if (!root) return;
+
+    const tabs = [...root.querySelectorAll('.unis-tab')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const select = tab => {
+        tabs.forEach(el => {
+            const active = el === tab;
+            el.classList.toggle('is-active', active);
+            el.setAttribute('aria-selected', active);
+            el.tabIndex = active ? 0 : -1;
+            document.getElementById(el.getAttribute('aria-controls')).hidden = !active;
+        });
+
+        if (still.matches) return;
+        const list = document.getElementById(tab.getAttribute('aria-controls'));
+        list.querySelectorAll('.unis-item-bar span').forEach((bar, i) => bar.animate(
+            [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+            { duration: 900, delay: i * 40, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' },
+        ));
+    };
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+            if (!tab.classList.contains('is-active')) select(tab);
+            // phones: the tab row scrolls sideways; bring the picked tab to the middle
+            const row = tab.parentElement;
+            if (row.scrollWidth > row.clientWidth) {
+                row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+            }
+        });
+        tab.addEventListener('keydown', e => {
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            const next = tabs[(i + step + tabs.length) % tabs.length];
+            next.focus();
+            next.click();
+        });
+    });
+})();

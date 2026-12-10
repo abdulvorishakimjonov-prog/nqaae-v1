@@ -357,8 +357,10 @@
                     <!-- white wires from the logo to the platforms (drawn in the 600 x 437 scheme box,
                          each path goes from the logo outwards). main.js lays the Figma light piece
                          (52 long, gradient + blur) on every wire as thin slices of the path itself,
-                         so the light bends round the corners and runs into the platform cap. -->
-                    <svg class="about-scheme-wires" viewBox="0 0 600 437" preserveAspectRatio="none" aria-hidden="true">
+                         so the light bends round the corners. As in the hero, it runs on along
+                         data-light-path: at the bracket it splits in two, one light down each arm,
+                         and both go round the platform tile (1px out from its edge) to meet below. -->
+                    <svg class="about-scheme-wires" viewBox="0 0 600 437" preserveAspectRatio="none" aria-hidden="true" data-light-speed="110">
                         <defs>
                             <filter id="aboutWireBlur" x="-40%" y="-10%" width="180%" height="120%">
                                 <feGaussianBlur stdDeviation="2.5"/>
@@ -368,16 +370,16 @@
                             </filter>
                         </defs>
                         <g class="about-scheme-wire" transform="translate(93 91.5)">
-                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5" data-light-path="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H-7A6 6 0 0 0 -13 136.5V148.5H-24.33A13.67 13.67 0 0 0 -38 162.17V212.83A13.67 13.67 0 0 0 -24.33 226.5H1.5 | M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H9A6 6 0 0 1 15 136.5V148.5H26.33A13.67 13.67 0 0 1 40 162.17V212.83A13.67 13.67 0 0 1 26.33 226.5H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(507.5 91.5) scale(-1 1)">
-                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5" data-light-path="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H-7A6 6 0 0 0 -13 136.5V148.5H-24.33A13.67 13.67 0 0 0 -38 162.17V212.83A13.67 13.67 0 0 0 -24.33 226.5H1.5 | M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H9A6 6 0 0 1 15 136.5V148.5H26.33A13.67 13.67 0 0 1 40 162.17V212.83A13.67 13.67 0 0 1 26.33 226.5H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(239 133)">
-                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149" data-light-path="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H-7A6 6 0 0 0 -13 156V168H-24.33A13.67 13.67 0 0 0 -38 181.67V232.33A13.67 13.67 0 0 0 -24.33 246H1.5 | M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H9A6 6 0 0 1 15 156V168H26.33A13.67 13.67 0 0 1 40 181.67V232.33A13.67 13.67 0 0 1 26.33 246H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(360.5 133) scale(-1 1)">
-                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149" data-light-path="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H-7A6 6 0 0 0 -13 156V168H-24.33A13.67 13.67 0 0 0 -38 181.67V232.33A13.67 13.67 0 0 0 -24.33 246H1.5 | M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H9A6 6 0 0 1 15 156V168H26.33A13.67 13.67 0 0 1 40 181.67V232.33A13.67 13.67 0 0 1 26.33 246H0.5"/>
                         </g>
                     </svg>
 
@@ -761,6 +763,248 @@
                 </div>
             </div>
         </div>
+        </div>
+
+        <!-- Top 20 universities (Figma "Frame 1948757431"): a head, then a deep-blue card with the
+             subject tabs and the universities of the picked one, three in a row: a logo tile and a
+             card with the rank, the name and the national rating bar. The lists are placeholders
+             until the backend sends the rating (regions.js switches the tabs). -->
+        <div class="unis">
+            <div class="section-top">
+                <div class="section-head section-head--start section-head--light">
+                    <p class="section-label">Oliy ta’lim</p>
+                    <h2 class="section-title">Top 20 oliygohlar</h2>
+                </div>
+                <p class="section-aside">Milliy reyting natijalariga ko‘ra eng yuqori ko‘rsatkichga ega bo‘lgan 20 ta oliy
+                    ta’lim tashkiloti.</p>
+            </div>
+
+            <div class="unis-card" data-unis>
+                <div class="unis-tabs" role="tablist" aria-label="Fan yo‘nalishlari">
+                    <button type="button" class="unis-tab is-active" role="tab" id="unis-tab-social" aria-controls="unis-social" aria-selected="true">
+                        Ijtimoiy fanlar <span class="unis-tab-count">9</span>
+                    </button>
+                    <button type="button" class="unis-tab" role="tab" id="unis-tab-medical" aria-controls="unis-medical" aria-selected="false" tabindex="-1">
+                        Tibbiyot fanlar <span class="unis-tab-count">5</span>
+                    </button>
+                    <button type="button" class="unis-tab" role="tab" id="unis-tab-art" aria-controls="unis-art" aria-selected="false" tabindex="-1">
+                        Ijod - sport fanlari <span class="unis-tab-count">2</span>
+                    </button>
+                    <button type="button" class="unis-tab" role="tab" id="unis-tab-applied" aria-controls="unis-applied" aria-selected="false" tabindex="-1">
+                        Amaliy fanlar <span class="unis-tab-count">2</span>
+                    </button>
+                </div>
+
+                <ol class="unis-list" id="unis-social" role="tabpanel" aria-labelledby="unis-tab-social">
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-1.png" width="192" height="133" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">1</span>
+                            <h3 class="unis-item-name">Webster University in Tashkent</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="248" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">2</span>
+                            <h3 class="unis-item-name">Osiyo xalqaro universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 68%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-3.png" width="192" height="122" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">3</span>
+                            <h3 class="unis-item-name">Xalqaro Nordik universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 61%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-4.png" width="190" height="192" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">4</span>
+                            <h3 class="unis-item-name">Toshkent davlat iqtisodiyot universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">5</span>
+                            <h3 class="unis-item-name">Aniq va ijtimoiy fanlar universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 39%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="320" height="115" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">6</span>
+                            <h3 class="unis-item-name">G.V.Plexanov nomli Rossiya iqtisodiyot universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 57%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">7</span>
+                            <h3 class="unis-item-name">Jahon iqtisodiyoti va diplomatiya universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="320" height="207" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">8</span>
+                            <h3 class="unis-item-name">Toshkent xalqaro Vestminster universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 72%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">9</span>
+                            <h3 class="unis-item-name">Axborot texnologiyalari va menejment universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 76%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+
+                <ol class="unis-list" id="unis-medical" role="tabpanel" aria-labelledby="unis-tab-medical" hidden>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="248" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">1</span>
+                            <h3 class="unis-item-name">Osiyo xalqaro universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 68%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">2</span>
+                            <h3 class="unis-item-name">Aniq va ijtimoiy fanlar universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 39%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">3</span>
+                            <h3 class="unis-item-name">Jahon iqtisodiyoti va diplomatiya universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="320" height="207" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">4</span>
+                            <h3 class="unis-item-name">Toshkent xalqaro Vestminster universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 72%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">5</span>
+                            <h3 class="unis-item-name">Axborot texnologiyalari va menejment universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 76%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+
+                <ol class="unis-list" id="unis-art" role="tabpanel" aria-labelledby="unis-tab-art" hidden>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-3.png" width="192" height="122" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">1</span>
+                            <h3 class="unis-item-name">Xalqaro Nordik universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 61%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="320" height="115" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">2</span>
+                            <h3 class="unis-item-name">G.V.Plexanov nomli Rossiya iqtisodiyot universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 57%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+
+                <ol class="unis-list" id="unis-applied" role="tabpanel" aria-labelledby="unis-tab-applied" hidden>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-4.png" width="190" height="192" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">1</span>
+                            <h3 class="unis-item-name">Toshkent davlat iqtisodiyot universiteti</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="unis-item">
+                        <span class="unis-item-logo"><img src="/images/uni-1.png" width="192" height="133" alt="" loading="lazy"></span>
+                        <div class="unis-item-body">
+                            <span class="unis-item-rank" aria-hidden="true">2</span>
+                            <h3 class="unis-item-name">Webster University in Tashkent</h3>
+                            <div class="unis-item-score">
+                                <span class="unis-item-bar" aria-hidden="true"><span style="width: 81%"></span></span>
+                                <span class="unis-item-value">65,2</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
         </div>
     </div>
 </section>

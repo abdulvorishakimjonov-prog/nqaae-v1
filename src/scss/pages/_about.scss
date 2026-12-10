@@ -112,11 +112,11 @@
 
             // every slice is a dash of the wire; main.js moves the dash offset
             &-light path {
-                stroke-width: 2;
+                stroke-width: 1.4;
             }
 
             &-light--glow path {
-                stroke-width: 3;
+                stroke-width: 2;
             }
         }
 
@@ -182,8 +182,11 @@
             }
         }
 
+        // Figma: a white tile whose inner frame (slate-200 border) fills it all round; stretch,
+        // as links are inline-flex with centred items site-wide
         &-tile {
             display: flex;
+            align-items: stretch;
             width: s(76);
             height: s(76);
             padding: s(2.11);

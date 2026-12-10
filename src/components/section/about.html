@@ -28,8 +28,10 @@
                     <!-- white wires from the logo to the platforms (drawn in the 600 x 437 scheme box,
                          each path goes from the logo outwards). main.js lays the Figma light piece
                          (52 long, gradient + blur) on every wire as thin slices of the path itself,
-                         so the light bends round the corners and runs into the platform cap. -->
-                    <svg class="about-scheme-wires" viewBox="0 0 600 437" preserveAspectRatio="none" aria-hidden="true">
+                         so the light bends round the corners. As in the hero, it runs on along
+                         data-light-path: at the bracket it splits in two, one light down each arm,
+                         and both go round the platform tile (1px out from its edge) to meet below. -->
+                    <svg class="about-scheme-wires" viewBox="0 0 600 437" preserveAspectRatio="none" aria-hidden="true" data-light-speed="110">
                         <defs>
                             <filter id="aboutWireBlur" x="-40%" y="-10%" width="180%" height="120%">
                                 <feGaussianBlur stdDeviation="2.5"/>
@@ -39,16 +41,16 @@
                             </filter>
                         </defs>
                         <g class="about-scheme-wire" transform="translate(93 91.5)">
-                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5" data-light-path="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H-7A6 6 0 0 0 -13 136.5V148.5H-24.33A13.67 13.67 0 0 0 -38 162.17V212.83A13.67 13.67 0 0 0 -24.33 226.5H1.5 | M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H9A6 6 0 0 1 15 136.5V148.5H26.33A13.67 13.67 0 0 1 40 162.17V212.83A13.67 13.67 0 0 1 26.33 226.5H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(507.5 91.5) scale(-1 1)">
-                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5"/>
+                            <path class="about-scheme-wire-line" d="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V129.5" data-light-path="M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H-7A6 6 0 0 0 -13 136.5V148.5H-24.33A13.67 13.67 0 0 0 -38 162.17V212.83A13.67 13.67 0 0 0 -24.33 226.5H1.5 | M159 1H92.25C85.62 1 80.25 6.37 80.25 13V42.5C80.25 49.13 74.88 54.5 68.25 54.5H13C6.37 54.5 1 59.87 1 66.5V130.5H9A6 6 0 0 1 15 136.5V148.5H26.33A13.67 13.67 0 0 1 40 162.17V212.83A13.67 13.67 0 0 1 26.33 226.5H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(239 133)">
-                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149" data-light-path="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H-7A6 6 0 0 0 -13 156V168H-24.33A13.67 13.67 0 0 0 -38 181.67V232.33A13.67 13.67 0 0 0 -24.33 246H1.5 | M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H9A6 6 0 0 1 15 156V168H26.33A13.67 13.67 0 0 1 40 181.67V232.33A13.67 13.67 0 0 1 26.33 246H0.5"/>
                         </g>
                         <g class="about-scheme-wire" transform="translate(360.5 133) scale(-1 1)">
-                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149"/>
+                            <path class="about-scheme-wire-line" d="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V149" data-light-path="M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H-7A6 6 0 0 0 -13 156V168H-24.33A13.67 13.67 0 0 0 -38 181.67V232.33A13.67 13.67 0 0 0 -24.33 246H1.5 | M39.5 0V40.5C39.5 47.13 34.13 52.5 27.5 52.5H13C6.37 52.5 1 57.87 1 64.5V150H9A6 6 0 0 1 15 156V168H26.33A13.67 13.67 0 0 1 40 181.67V232.33A13.67 13.67 0 0 1 26.33 246H0.5"/>
                         </g>
                     </svg>
 
