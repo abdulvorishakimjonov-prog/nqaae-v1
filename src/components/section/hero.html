@@ -7,45 +7,91 @@
     </div>
 
     <div class="container hero-container">
-        <div class="hero-head">
-            <p class="hero-badge">
-                <img src="@/images/emblem.svg" width="46" height="46" alt="">
-                O’zbekiston Respublikasi Prezidenti Administratsiyasi huzuridagi
-            </p>
-            <h1 class="hero-title">Ta’lim sifatini ta’minlash milliy agentligi</h1>
-        </div>
-
         <div class="hero-row">
-            <div class="hero-platforms">
-                <p class="hero-platforms-title">Bizning platformalar</p>
-                <div class="hero-platforms-list">
-                    <a href="#" class="hero-platform">
-                        <img src="@/images/platform-accreditation.svg" width="30" height="24" alt="">
-                        Akkreditatsiya platformasi
-                    </a>
-                    <a href="#" class="hero-platform">
-                        <img src="@/images/platform-qualifications.svg" width="24" height="24" alt="">
-                        Milliy Malakalar Reestri
-                    </a>
-                    <a href="#" class="hero-platform">
-                        <img src="@/images/platform-bsi.svg" width="45" height="24" alt="">
-                        BSI platformasi
-                    </a>
-                    <a href="#" class="hero-platform">
-                        <img src="@/images/platform-rating.svg" width="24" height="24" alt="">
-                        Milliy reyting platformasi
-                        <span class="hero-platform-badge">Tez kunda</span>
-                    </a>
+            <div class="hero-main">
+                <div class="hero-head">
+                    <p class="hero-badge">
+                        <img src="@/images/emblem.svg" width="46" height="46" alt="">
+                        O’zbekiston Respublikasi Prezidenti Administratsiyasi huzuridagi
+                    </p>
+                    <h1 class="hero-title">Ta’lim sifatini ta’minlash milliy agentligi</h1>
                 </div>
-            </div>
-
-            <div class="hero-about">
                 <p class="hero-text">O‘zbekiston Respublikasi Prezidentining 2025-yil 8-sentabrdagi PQ-275-son qarori asosida
                     tashkil etilgan, mamlakat ta’lim tizimida sifatni ta’minlash, baholash va akkreditatsiya jarayonlarini
                     xalqaro standartlar asosida</p>
-                <a href="#" class="btn-arrow btn-arrow--accent">
+                <a href="#" class="btn-arrow btn-arrow--accent hero-btn">
                     Agentlik haqida
                     <span class="btn-arrow-icon"><img src="@/images/icon-arrow-gradient.svg" width="24" height="24" alt=""></span>
+                </a>
+            </div>
+
+            <!-- Our platforms (Figma "Frame 1948757408", 502 x 440 glass card): the agency logo in the
+                 middle, two platforms above it and two below, each joined to the logo by a wire that
+                 ends in a bracket under (or over) the platform. Every piece keeps its Figma place
+                 (in % of the card), so the scheme scales with the card. -->
+            <div class="hero-scheme">
+                <p class="visually-hidden">Bizning platformalar</p>
+
+                <!-- wires (drawn in the 502 x 440 card, each from the logo outwards); the right two are
+                     the left two mirrored. main.js runs the light piece along every wire. -->
+                <svg class="hero-scheme-wires" viewBox="0 0 502 440" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <filter id="heroWireBlur" x="-40%" y="-10%" width="180%" height="120%">
+                            <feGaussianBlur stdDeviation="1.6"/>
+                            <feComponentTransfer>
+                                <feFuncA type="linear" slope="3"/>
+                            </feComponentTransfer>
+                        </filter>
+                    </defs>
+                    <g class="hero-scheme-wire">
+                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122"/>
+                    </g>
+                    <g class="hero-scheme-wire">
+                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318"/>
+                    </g>
+                    <g class="hero-scheme-wire" transform="translate(502 0) scale(-1 1)">
+                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122"/>
+                    </g>
+                    <g class="hero-scheme-wire" transform="translate(502 0) scale(-1 1)">
+                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318"/>
+                    </g>
+                </svg>
+
+                <span class="hero-scheme-glass" aria-hidden="true"></span>
+                <span class="hero-scheme-logo">
+                    <span class="hero-scheme-logo-in">
+                        <img src="@/images/logo-mark-white.svg" width="58" height="48" alt="NQAAE">
+                    </span>
+                </span>
+
+                <span class="hero-scheme-cap hero-scheme-cap--top hero-scheme-cap--left" aria-hidden="true"></span>
+                <span class="hero-scheme-cap hero-scheme-cap--top hero-scheme-cap--right" aria-hidden="true"></span>
+                <span class="hero-scheme-cap hero-scheme-cap--bottom hero-scheme-cap--left" aria-hidden="true"></span>
+                <span class="hero-scheme-cap hero-scheme-cap--bottom hero-scheme-cap--right" aria-hidden="true"></span>
+
+                <a href="#" class="hero-scheme-tile hero-scheme-tile--top hero-scheme-tile--left">
+                    <span class="hero-scheme-tile-in">
+                        <img src="@/images/platform-accreditation.svg" width="30" height="24" alt="">
+                        Akkreditatsiya platformasi
+                    </span>
+                </a>
+                <a href="#" class="hero-scheme-tile hero-scheme-tile--top hero-scheme-tile--right">
+                    <span class="hero-scheme-tile-in">
+                        <img src="@/images/platform-qualifications.svg" width="24" height="24" alt="">
+                        Milliy Malakalar Reestri
+                    </span>
+                </a>
+                <a href="#" class="hero-scheme-tile hero-scheme-tile--bottom hero-scheme-tile--left">
+                    <span class="hero-scheme-tile-in">
+                        <img src="@/images/platform-rating.svg" width="24" height="24" alt="">
+                        Milliy reyting platformasi
+                    </span>
+                </a>
+                <a href="#" class="hero-scheme-tile hero-scheme-tile--bottom hero-scheme-tile--right">
+                    <span class="hero-scheme-tile-in">
+                        <img src="@/images/platform-bsi-white.svg" width="45" height="24" alt="">
+                        BSI platformasi
+                    </span>
                 </a>
             </div>
         </div>

@@ -37,7 +37,7 @@ function initLang() {
     }))
 }
 
-// About scheme: the Figma light piece on every wire. A piece is 52 long with the gradient
+// Platform schemes (the hero card and the about card): the Figma light piece on every wire. A piece is 52 long with the gradient
 // linear-gradient(270deg, rgba(62,123,182,0) 0%, #4E9BE6 46.65%, #2CC3D3 77.25%, #19E8B7 100%)
 // (tail to head). It is cut into thin slices, each one a dash of the wire path in its own colour,
 // so the light bends with the wire; a blurred copy under it gives the glow. Moving the dash offset
@@ -49,7 +49,7 @@ function initWireLights() {
     const SVG = 'http://www.w3.org/2000/svg'
     const PIECE = 52
     const SLICES = 26
-    const SPEED = 70 // scheme units (1/600 of its width) a second
+    const SPEED = 70 // scheme units (svg viewBox units) a second
     const PAUSE_MIN = 800
     const PAUSE_RANDOM = 2200
     const STOPS = [
@@ -69,7 +69,13 @@ function initWireLights() {
         return `rgba(${c.slice(0, 3).map(Math.round).join(',')},${c[3].toFixed(3)})`
     }
 
-    document.querySelectorAll('.about-scheme-wire-line').forEach((line, index) => {
+    document.querySelectorAll('.hero-scheme-wire-line, .about-scheme-wire-line').forEach(line => {
+        // the light layers take the scheme's class (hero-scheme-wire-light…) and its blur filter;
+        // the start is staggered by the wire's place in its own scheme
+        const svg = line.ownerSVGElement
+        const lightClass = line.getAttribute('class').replace(/-line$/, '-light')
+        const blur = svg.querySelector('filter')
+        const index = [...svg.querySelectorAll(`.${line.getAttribute('class')}`)].indexOf(line)
         const length = line.getTotalLength()
         const d = line.getAttribute('d')
         const step = PIECE / SLICES
@@ -81,8 +87,8 @@ function initWireLights() {
 
         const layer = glow => {
             const g = document.createElementNS(SVG, 'g')
-            g.setAttribute('class', `about-scheme-wire-light${glow ? ' about-scheme-wire-light--glow' : ''}`)
-            if (glow) g.setAttribute('filter', 'url(#aboutWireBlur)')
+            g.setAttribute('class', `${lightClass}${glow ? ` ${lightClass}--glow` : ''}`)
+            if (glow && blur) g.setAttribute('filter', `url(#${blur.id})`)
 
             for (let i = 0; i < SLICES; i++) {
                 const slice = document.createElementNS(SVG, 'path')

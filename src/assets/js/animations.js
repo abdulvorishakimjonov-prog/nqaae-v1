@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---- 2. hero intro ----
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) riseWords(heroTitle, { delay: .15 });
-    gsap.from('.hero-badge, .hero-platforms, .hero-about, .hero-members', {
+    gsap.from('.hero-badge, .hero-text, .hero-btn, .hero-scheme, .hero-members', {
         autoAlpha: 0, y: 24, duration: 1, ease: 'expo.out', stagger: .12, delay: .3,
     });
 

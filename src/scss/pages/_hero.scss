@@ -1,9 +1,17 @@
+@use "sass:math";
 @use '../config/mixins' as *;
 
 // Figma "main v1", first screen (1920 x 1080): the clip fills the screen, the header lies on it.
-//   title block  : 306px from the top (emblem + badge, 78px uppercase title)
-//   bottom row   : platforms on the left, the text and the button on the right (ends at 902px)
-//   memberships  : a white 20% line 44px lower, then "A'zolik" and the logos, 44px from the bottom
+//   main row     : 278px from the top. On the left the emblem + badge, the 78px uppercase title,
+//                  the text and the button (804px wide); on the right the platforms scheme
+//                  (a 502 x 440 glass card), both centred on one line
+//   memberships  : a white 20% line at the bottom, then "A'zolik" and the logos, 44px from the bottom
+
+// the platforms scheme is drawn on a 502 x 440 card: s(px) turns a Figma px into a share of
+// the card width (container query units), so every piece keeps its place at any size
+@function s($px) {
+    @return math.div($px, 5.02) * 1cqw;
+}
 .hero {
     position: relative;
     isolation: isolate;
@@ -36,15 +44,16 @@
     &-container {
         display: flex;
         flex-direction: column;
-        padding-top: 306px;
+        min-width: 0; // a flex item: the 502px scheme must not widen it on phones
+        padding-top: 278px;
         padding-bottom: 44px;
 
         @include devices(lg) {
-            padding-top: 220px;
+            padding-top: 200px;
         }
 
         @include devices(md) {
-            padding-top: 180px;
+            padding-top: 170px;
         }
 
         @include devices(sm) {
@@ -53,11 +62,40 @@
         }
     }
 
+    &-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+        margin-bottom: 44px; // at least this much above the memberships line
+
+        @include devices(lg) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        @include devices(md) {
+            margin-bottom: 32px;
+        }
+    }
+
+    &-main {
+        display: flex;
+        flex: 0 1 804px;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+
+        @include devices(lg) {
+            flex: none;
+            max-width: 804px;
+        }
+    }
+
     &-head {
         display: flex;
         flex-direction: column;
         gap: 16px;
-        max-width: 804px;
     }
 
     &-badge {
@@ -88,6 +126,10 @@
         text-transform: uppercase;
         @include font($size: 78px, $weight: 600, $line-height: 1.2);
 
+        @include devices(xl) {
+            font-size: 68px;
+        }
+
         @include devices(lg) {
             font-size: 64px;
         }
@@ -101,105 +143,9 @@
         }
     }
 
-    &-row {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 32px;
-        margin-top: auto;
-        padding-top: 64px;
-
-        @include devices(xl) {
-            flex-direction: column-reverse;
-            align-items: flex-start;
-        }
-    }
-
-    &-platforms {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        min-width: 0;
-        max-width: 100%;
-
-        &-title {
-            @include font($size: 16px);
-        }
-
-        &-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            padding-top: 11px; // room for the "Tez kunda" badge above the last link
-            margin-top: -11px;
-
-            @include devices(sm) {
-                gap: 10px;
-            }
-        }
-    }
-
-    // Glass link (Figma: white 20% + 10px blur, white 15% border, radius 12, 48px)
-    &-platform {
-        position: relative;
-        flex: none;
-        gap: 10px;
-        height: 48px;
-        padding: 10px;
-        border: 1px solid rgba(255, 255, 255, .15);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, .2);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        color: white;
-        white-space: nowrap;
-        transition: background-color .3s ease, transform .3s ease;
-        @include font($size: 16px);
-
-        img {
-            width: auto;
-            height: 24px;
-            object-fit: contain;
-        }
-
-        &:hover {
-            background: rgba(255, 255, 255, .3);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        &-badge {
-            position: absolute;
-            top: -11px;
-            left: 156px;
-            padding: 2px 4px;
-            border: 1px solid rgba(255, 255, 255, .2);
-            border-radius: 19px;
-            background: var(--main-gradient);
-            white-space: nowrap;
-            @include font($size: 12px);
-        }
-
-        @include devices(sm) {
-            height: 44px;
-            font-size: 14px;
-        }
-    }
-
-    &-about {
-        display: flex;
-        flex: none;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        width: 350px;
-
-        @include devices(sm) {
-            width: 100%;
-        }
-    }
-
     &-text {
+        margin-top: 4px;
+        color: var(--slate200);
         @include font($size: 18px);
 
         @include devices(sm) {
@@ -207,11 +153,186 @@
         }
     }
 
+    &-btn {
+        margin-top: 24px;
+    }
+
+    // ---- platforms scheme
+    // Glass card (Figma: white 5% + 10px blur, white 15% border, radius 32, the platforms 20px in)
+    &-scheme {
+        position: relative;
+        flex: none;
+        width: 502px;
+        max-width: 100%;
+        aspect-ratio: 502 / 440;
+        overflow: hidden;
+        // px, not s(): container units on the card itself would measure the page, not the card
+        border-radius: 32px;
+        background: rgba(255, 255, 255, .05);
+        // the border drawn inside, so the pieces keep their Figma places from the card edge
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        container-type: inline-size;
+
+        > :not(.visually-hidden) {
+            position: absolute;
+        }
+
+        // wires (inline svg over the whole card): a white 20% 2px line and the light piece, which
+        // main.js builds from slices of the same path (see initWireLights)
+        &-wires {
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        &-wire {
+            path {
+                fill: none;
+            }
+
+            &-line {
+                stroke: rgba(255, 255, 255, .2);
+                stroke-width: 2;
+            }
+
+            // every slice is a dash of the wire; main.js moves the dash offset.
+            // The moving light is a little thinner than the 2px wire.
+            &-light path {
+                stroke-width: 1.4;
+            }
+
+            &-light--glow path {
+                stroke-width: 2;
+            }
+        }
+
+        // the logo: a white 20% glass tile, the gradient tile on it
+        &-glass {
+            top: s(168);
+            left: s(195);
+            width: s(112);
+            height: s(100);
+            border-radius: s(18.1);
+            background: rgba(255, 255, 255, .2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        &-logo {
+            top: s(218);
+            left: s(251.25);
+            padding: s(6.79);
+            border-radius: s(18.1);
+            background: var(--main-gradient);
+            transform: translate(-50%, -50%);
+
+            &-in {
+                display: flex;
+                padding: s(11.32);
+                border: 1px solid rgba(255, 255, 255, .5);
+                border-radius: s(11.32);
+                background: var(--main-gradient);
+            }
+
+            img {
+                width: s(58);
+                height: s(47.5);
+            }
+        }
+
+        // the white 20% brackets the wires end in: under the top platforms, over the bottom ones
+        &-cap {
+            width: s(30);
+            height: s(20);
+            border: 2px solid rgba(255, 255, 255, .2);
+
+            &--top {
+                top: s(102);
+                border-top: 0;
+                border-radius: 0 0 6px 6px;
+            }
+
+            &--bottom {
+                top: s(318);
+                border-bottom: 0;
+                border-radius: 6px 6px 0 0;
+            }
+
+            &--left {
+                left: s(115);
+            }
+
+            &--right {
+                left: s(357);
+            }
+        }
+
+        // platform (Figma: white 10% tile, 2px padding, radius 12; inside a white 10% 2px border)
+        &-tile {
+            display: flex;
+            // Figma 221 wide; the text may set a hair wider than in Figma, so the tile grows with it
+            min-width: s(221);
+            align-items: stretch; // links are inline-flex + centred site-wide; the frame fills the tile
+            height: s(82);
+            padding: s(2);
+            border-radius: s(12);
+            background: rgba(255, 255, 255, .1);
+            color: white;
+            transition: background-color .3s ease, transform .3s ease;
+
+            &-in {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                gap: s(6);
+                padding: s(12);
+                border: s(2) solid rgba(255, 255, 255, .1);
+                border-radius: s(10);
+                white-space: nowrap;
+                @include font($size: s(16), $line-height: 1.2);
+            }
+
+            img {
+                width: auto;
+                height: s(24);
+            }
+
+            // 20px from every edge of the card
+            &--top {
+                top: s(20);
+            }
+
+            &--bottom {
+                top: s(338);
+            }
+
+            &--left {
+                left: s(20);
+            }
+
+            &--right {
+                left: s(261);
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, .2);
+                color: white;
+                transform: translateY(-2px);
+            }
+        }
+    }
+
     &-members {
         display: flex;
         align-items: center;
         gap: 101px;
-        margin-top: 44px;
+        margin-top: auto;
         padding-top: 44px;
         border-top: 1px solid rgba(255, 255, 255, .2);
 
@@ -244,7 +365,6 @@
 
         @include devices(md) {
             gap: 32px;
-            margin-top: 32px;
             padding-top: 32px;
         }
 
