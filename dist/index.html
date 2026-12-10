@@ -207,8 +207,12 @@
                 <p class="visually-hidden">Bizning platformalar</p>
 
                 <!-- wires (drawn in the 502 x 440 card, each from the logo outwards); the right two are
-                     the left two mirrored. main.js runs the light piece along every wire. -->
-                <svg class="hero-scheme-wires" viewBox="0 0 502 440" preserveAspectRatio="none" aria-hidden="true">
+                     the left two mirrored. The line ends at the bracket; main.js runs the light piece
+                     along data-light-path: at the bracket it splits in two, one light up each arm
+                     of the bracket into the platform, and the two go round the platform's edge
+                     (radius 12) from both sides and meet in the middle of its far side. The longer
+                     run takes a faster light (data-light-speed). -->
+                <svg class="hero-scheme-wires" viewBox="0 0 502 440" preserveAspectRatio="none" aria-hidden="true" data-light-speed="130">
                     <defs>
                         <filter id="heroWireBlur" x="-40%" y="-10%" width="180%" height="120%">
                             <feGaussianBlur stdDeviation="1.6"/>
@@ -218,16 +222,16 @@
                         </filter>
                     </defs>
                     <g class="hero-scheme-wire">
-                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122"/>
+                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122" data-light-path="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V121H122A6 6 0 0 1 116 115V102H32A12 12 0 0 1 20 90V32A12 12 0 0 1 32 20H130.5 | M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V121H138A6 6 0 0 0 144 115V102H229A12 12 0 0 0 241 90V32A12 12 0 0 0 229 20H130.5"/>
                     </g>
                     <g class="hero-scheme-wire">
-                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318"/>
+                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318" data-light-path="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V319H122A6 6 0 0 0 116 325V338H32A12 12 0 0 0 20 350V408A12 12 0 0 0 32 420H130.5 | M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V319H138A6 6 0 0 1 144 325V338H229A12 12 0 0 1 241 350V408A12 12 0 0 1 229 420H130.5"/>
                     </g>
                     <g class="hero-scheme-wire" transform="translate(502 0) scale(-1 1)">
-                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122"/>
+                        <path class="hero-scheme-wire-line" d="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V122" data-light-path="M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V121H122A6 6 0 0 1 116 115V102H32A12 12 0 0 1 20 90V32A12 12 0 0 1 32 20H130.5 | M202 203H154C142.69 203 137.03 203 133.51 199.49C130 195.97 130 190.31 130 179V121H138A6 6 0 0 0 144 115V102H229A12 12 0 0 0 241 90V32A12 12 0 0 0 229 20H130.5"/>
                     </g>
                     <g class="hero-scheme-wire" transform="translate(502 0) scale(-1 1)">
-                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318"/>
+                        <path class="hero-scheme-wire-line" d="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V318" data-light-path="M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V319H122A6 6 0 0 0 116 325V338H32A12 12 0 0 0 20 350V408A12 12 0 0 0 32 420H130.5 | M202 231H154C142.69 231 137.03 231 133.51 234.51C130 238.03 130 243.69 130 255V319H138A6 6 0 0 1 144 325V338H229A12 12 0 0 1 241 350V408A12 12 0 0 1 229 420H130.5"/>
                     </g>
                 </svg>
 

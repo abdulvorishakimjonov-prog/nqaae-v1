@@ -3,12 +3,13 @@
 // Figma "Frame 1948757179": slate-100 card 1640 x 429, radius 32; a white card with a 2px slate
 // frame 10px inside (radius 22). Left part: the flag (702 x 405) fading into white and the
 // president's portrait (363 x 461, from 283px, 44px above the card); the quote starts at 684px.
-// Below 1200px the flag and the portrait move to the top of the card. Quote text: Onest.
+// Below 1200px the flag and the portrait move to the top of the card. Quote text: Outfit Medium,
+// the author: Onest. The flag waves (main.js, initFlagWave).
 .quote {
     &-card {
         position: relative;
         margin: 0;
-        padding: 67px 133px 67px 41.7%;
+        padding: 57px 133px 55px 41.7%;
         border-radius: 32px;
         background: var(--slate100);
         font-family: onest, sans-serif;
@@ -45,6 +46,7 @@
         bottom: 12px;
         left: 11px;
         width: 42.8%;
+        isolation: isolate; // the fades go over the flag, but stay under the portrait
         overflow: hidden;
         border-radius: 22px 0 0 22px;
 
@@ -52,6 +54,7 @@
         &::after {
             content: '';
             position: absolute;
+            z-index: 1;
             top: 0;
             right: 0;
             bottom: 0;
@@ -64,6 +67,29 @@
 
         &::after {
             left: 36.84%;
+        }
+
+        // the waving copy (main.js): the flag cut into thin upright strips, each with its own copy
+        // of the picture, rising and falling a little later than the one before it, so a wave runs
+        // across the flag. Strips reach 12px past the top and bottom so their moving edges stay
+        // out of sight.
+        &.is-waving > img {
+            visibility: hidden;
+        }
+
+        &-strip {
+            position: absolute;
+            top: -12px;
+            bottom: -12px;
+            overflow: hidden;
+            animation: quoteFlagWave 3.6s ease-in-out infinite;
+            animation-delay: calc(var(--i) * -.11s);
+            will-change: transform;
+
+            img {
+                position: absolute;
+                max-width: none;
+            }
         }
 
         img {
@@ -91,10 +117,12 @@
                 display: none;
             }
 
+            // 8px spare above and below, so the waving strips never show their edges
             img {
-                inset: 0;
+                top: -8px;
+                left: 0;
                 width: 100%;
-                height: 100%;
+                height: calc(100% + 16px);
                 object-fit: cover;
                 object-position: left center;
             }
@@ -105,12 +133,13 @@
         }
     }
 
-    // cut-out portrait, cropped as in Figma
+    // cut-out portrait, cropped as in Figma: 44px above the card and down to the card's white frame
+    // (12px from the bottom) however tall the card is; the width follows from the height
     &-portrait {
         position: absolute;
         top: -44px;
+        bottom: 12px;
         left: 17.26%;
-        width: 363px;
         overflow: hidden;
         aspect-ratio: 363 / 461;
 
@@ -129,6 +158,7 @@
         }
 
         @include devices(lg) {
+            bottom: auto;
             left: 50%;
             width: 298px;
             translate: -50% 0;
@@ -175,6 +205,7 @@
     &-text {
         margin: 0;
         color: var(--blue900);
+        font-family: outfit, sans-serif;
         @include font($size: 48px, $weight: 500);
 
         @include devices(xl) {
@@ -228,5 +259,17 @@
                 }
             }
         }
+    }
+}
+
+// the flag strips: up and down, more towards the free end (--a set per strip in main.js)
+@keyframes quoteFlagWave {
+    0%,
+    100% {
+        transform: translateY(calc(var(--a) * -1));
+    }
+
+    50% {
+        transform: translateY(var(--a));
     }
 }

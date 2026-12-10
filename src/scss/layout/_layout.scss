@@ -79,10 +79,25 @@
     color: var(--slate900);
     @include font($size: 42px, $weight: 500);
 
-    // the accent always starts on its own line, as in Figma
+    // the accent always starts on its own line, as in Figma. The gradient flows slowly through
+    // the letters: one Figma gradient (blue -> teal -> green) and the same back again, twice the
+    // width of the line, moved along by one full turn so the loop never jumps. Over it a soft,
+    // wide sheen crosses the line now and then, so the colours shine a little.
     span {
         display: block;
         @include gradient-text;
+        // longhands, so the mixin's background-clip: text stays
+        background-image:
+            linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%),
+            linear-gradient(90deg, #3E7BB6 0%, #23939F 25%, #19AE8B 50%, #23939F 75%, #3E7BB6 100%);
+        background-position: 120% 0, 0 0;
+        background-repeat: no-repeat, repeat-x;
+        background-size: 250% 100%, 200% 100%;
+        animation: titleFlow 8s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
     }
 
     @include devices(md) {
@@ -91,6 +106,23 @@
 
     @include devices(sm) {
         font-size: 28px;
+    }
+}
+
+// sheen (250% wide): from 120% (past the left edge) to -30% (past the right edge) in the first
+// 40%, then it waits. Colours (200% wide): -200% is exactly one turn of the gradient, at one
+// speed all through (80% in the first 40% of the time, 120% in the other 60%).
+@keyframes titleFlow {
+    0% {
+        background-position: 120% 0, 0 0;
+    }
+
+    40% {
+        background-position: -30% 0, -80% 0;
+    }
+
+    100% {
+        background-position: -30% 0, -200% 0;
     }
 }
 
@@ -125,8 +157,9 @@
 // Button with an arrow tile on the right (Figma: "Agentlik haqida", "Batafsil", "Barchasi").
 //   .btn-arrow                    slate-100 button, dark arrow on a white tile
 //   .btn-arrow.btn-arrow--accent  brand gradient button, gradient arrow on a white tile
-// Hover: the arrow flies out to the top right and a copy flies in from the bottom left;
-// the slate button fills with deep blue from the arrow tile, the accent one gets a light sweep.
+// Hover: the arrow turns from the top right to the right (↗ -> →). On the slate button the white
+// tile fills with the brand gradient and the arrow turns white; on the accent one the tile stays
+// white and a light band runs over the gradient.
 .btn-arrow {
     --btn-ease: cubic-bezier(.65, 0, .35, 1);
     position: relative;
@@ -139,22 +172,12 @@
     background: var(--slate100);
     color: var(--slate900);
     white-space: nowrap;
-    transition: color .35s ease .05s, box-shadow .4s ease, scale .2s ease;
+    transition: box-shadow .4s ease, scale .2s ease;
     @include font($size: 16px, $line-height: 24px);
-
-    // deep-blue fill, a circle growing from the arrow tile
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: var(--deep);
-        clip-path: circle(0 at calc(100% - 24px) 50%);
-        transition: clip-path .55s var(--btn-ease);
-    }
 
     &-icon {
         position: relative;
+        isolation: isolate;
         display: flex;
         padding: 8px;
         overflow: hidden;
@@ -162,41 +185,39 @@
         background: white;
         box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
 
-        img,
-        &::after {
-            width: 24px;
-            height: 24px;
-            transition: translate .45s var(--btn-ease);
-        }
-
-        // the copy that comes in from the bottom left
-        &::after {
+        // the brand gradient the tile fills with
+        &::before {
             content: "";
             position: absolute;
-            top: 8px;
-            left: 8px;
-            background: url("../images/icon-arrow-dark.svg") center / 24px no-repeat;
-            translate: -40px 40px;
+            inset: 0;
+            z-index: -1;
+            background: var(--main-gradient);
+            opacity: 0;
+            transition: opacity .35s ease;
+        }
+
+        img {
+            width: 24px;
+            height: 24px;
+            transition: rotate .45s var(--btn-ease), filter .35s ease;
         }
     }
 
     &:hover,
     &:focus-visible {
-        color: white;
-
-        &::before {
-            clip-path: circle(150% at calc(100% - 24px) 50%);
-        }
+        color: var(--slate900);
     }
 
     &:hover &-icon,
     &:focus-visible &-icon {
-        img {
-            translate: 40px -40px;
+        &::before {
+            opacity: 1;
         }
 
-        &::after {
-            translate: 0 0;
+        // ↗ -> →, and white on the gradient
+        img {
+            rotate: 45deg;
+            filter: brightness(0) invert(1);
         }
     }
 
@@ -210,20 +231,22 @@
 
         // a light band that runs over the gradient
         &::before {
+            content: "";
+            position: absolute;
             inset: 0 auto 0 0;
+            z-index: -1;
             width: 60%;
             background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
-            clip-path: none;
             translate: -110% 0;
             transition: translate .7s var(--btn-ease);
         }
 
         &:hover,
         &:focus-visible {
+            color: white;
             box-shadow: 0 10px 28px rgba(35, 147, 159, .4);
 
             &::before {
-                clip-path: none;
                 translate: 190% 0;
             }
         }
@@ -231,17 +254,25 @@
 
     &--accent &-icon {
         box-shadow: 0 2px 3px rgba(144, 161, 185, .5);
+    }
 
-        &::after {
-            background-image: url("../images/icon-arrow-gradient.svg");
+    // the accent tile stays white: only the gradient arrow turns
+    &--accent:hover &-icon,
+    &--accent:focus-visible &-icon {
+        &::before {
+            opacity: 0;
+        }
+
+        img {
+            filter: none;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         &,
         &::before,
-        &-icon img,
-        &-icon::after {
+        &-icon::before,
+        &-icon img {
             transition: none;
         }
     }

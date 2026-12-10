@@ -49,7 +49,7 @@ function initWireLights() {
     const SVG = 'http://www.w3.org/2000/svg'
     const PIECE = 52
     const SLICES = 26
-    const SPEED = 70 // scheme units (svg viewBox units) a second
+    const SPEED = 70 // scheme units (svg viewBox units) a second; a scheme may set data-light-speed
     const PAUSE_MIN = 800
     const PAUSE_RANDOM = 2200
     const STOPS = [
@@ -76,16 +76,28 @@ function initWireLights() {
         const lightClass = line.getAttribute('class').replace(/-line$/, '-light')
         const blur = svg.querySelector('filter')
         const index = [...svg.querySelectorAll(`.${line.getAttribute('class')}`)].indexOf(line)
-        const length = line.getTotalLength()
-        const d = line.getAttribute('d')
+        // the light may run further than the drawn line, and may split: data-light-path holds one
+        // or more paths ("|" between them) that all start with the wire itself. The hero: at the
+        // bracket the light splits in two, one up each arm, and both go round the platform.
+        const paths = (line.dataset.lightPath || line.getAttribute('d')).split('|').map(d => d.trim())
+        const lengths = paths.map(d => {
+            const probe = document.createElementNS(SVG, 'path')
+            probe.setAttribute('d', d)
+            line.after(probe)
+            const length = probe.getTotalLength()
+            probe.remove()
+            return length
+        })
         const step = PIECE / SLICES
         // the same speed on every wire, so a longer wire takes longer; the head goes all the way
-        // to the end and the tail follows it into the platform cap
-        const duration = (length + PIECE) / SPEED * 1000
+        // to the end and the tail follows it into the end. The branches of one wire share one
+        // duration, so they move as one light until they part.
+        const speed = Number(svg.dataset.lightSpeed) || SPEED
+        const duration = (Math.max(...lengths) + PIECE) / speed * 1000
         const firstDelay = index * 900 + Math.random() * 600
         const animations = []
 
-        const layer = glow => {
+        const layer = (d, length, glow) => {
             const g = document.createElementNS(SVG, 'g')
             g.setAttribute('class', `${lightClass}${glow ? ` ${lightClass}--glow` : ''}`)
             if (glow && blur) g.setAttribute('filter', `url(#${blur.id})`)
@@ -106,7 +118,7 @@ function initWireLights() {
             return g
         }
 
-        line.after(layer(true), layer(false))
+        line.after(...paths.flatMap((d, i) => [layer(d, lengths[i], true), layer(d, lengths[i], false)]))
 
         // every wire on its own clock: the first run after a staggered start, then again after a
         // random pause, so the lights never leave together
@@ -121,9 +133,62 @@ function initWireLights() {
     })
 }
 
+// Quote flag: waves behind the portrait. The flag is cut into thin upright strips, each holding
+// a copy of the picture placed exactly over the hidden original (so the Figma crop, and the
+// cover-crop on tablets, stay as they are); CSS moves the strips up and down one after another.
+function initFlagWave() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const flag = document.querySelector('.quote-flag')
+    const source = flag?.querySelector('img')
+    if (!source) return
+
+    const STRIPS = 40
+    const strips = []
+
+    for (let i = 0; i < STRIPS; i++) {
+        const strip = document.createElement('span')
+        strip.className = 'quote-flag-strip'
+        strip.setAttribute('aria-hidden', 'true')
+        strip.style.setProperty('--i', i)
+        // the pole side barely moves, the free end the most
+        strip.style.setProperty('--a', `${(1.5 + 5 * i / (STRIPS - 1)).toFixed(2)}px`)
+        const copy = document.createElement('img')
+        copy.src = source.currentSrc || source.src
+        copy.alt = ''
+        strip.append(copy)
+        strips.push(strip)
+    }
+    source.after(...strips)
+    flag.classList.add('is-waving')
+
+    const layout = () => {
+        const box = flag.getBoundingClientRect()
+        const pic = source.getBoundingClientRect()
+        const { objectFit, objectPosition } = getComputedStyle(source)
+        const width = box.width / STRIPS
+        strips.forEach((strip, i) => {
+            strip.style.left = `${i * width}px`
+            strip.style.width = `${width + 1}px` // a hair wider: no seams between strips
+            Object.assign(strip.firstChild.style, {
+                left: `${pic.left - box.left - i * width}px`,
+                top: `${pic.top - box.top + 12}px`, // the strip starts 12px above the flag
+                width: `${pic.width}px`,
+                height: `${pic.height}px`,
+                objectFit,
+                objectPosition,
+            })
+        })
+    }
+
+    layout()
+    new ResizeObserver(layout).observe(flag)
+}
+
 function initAppOnContentLoaded() {
     initHeader()
     initWireLights()
+    initFlagWave()
     initLang()
 }
 
