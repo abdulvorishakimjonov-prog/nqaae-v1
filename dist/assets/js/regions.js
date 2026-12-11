@@ -71,6 +71,21 @@
         step();
     };
 
+    // the marker to the middle of the picked region. While the chart shows, the map is not drawn
+    // and has no boxes: the marker waits and is put there (without the glide) when it comes back.
+    const placeMarker = (instant = false) => {
+        const area = areas.find(el => el.dataset.region === current);
+        if (!area) return;
+        const box = area.getBBox();
+        if (!box.width) return;
+        if (instant) marker.style.transition = 'none';
+        marker.style.transform = `translate(${box.x + box.width / 2}px, ${box.y + box.height / 2}px)`;
+        if (instant) {
+            marker.getBoundingClientRect();
+            marker.style.transition = '';
+        }
+    };
+
     const select = region => {
         current = region;
         const area = areas.find(el => el.dataset.region === region);
@@ -84,8 +99,7 @@
         if (area) {
             // keep the painted region above its neighbours so its border is not cut
             area.parentNode.append(area);
-            const box = area.getBBox();
-            marker.style.transform = `translate(${box.x + box.width / 2}px, ${box.y + box.height / 2}px)`;
+            placeMarker();
             marker.classList.remove('is-hidden');
             const short = area.querySelector('title').textContent;
             const name = NAMES[region] || `${short} viloyati`;
@@ -155,6 +169,7 @@
 
         if (still.matches) {
             root.dataset.view = view;
+            if (view === 'map') placeMarker(true);
             drawLink();
             swapping = false;
             return;
@@ -172,6 +187,11 @@
         const fromW = bar.offsetWidth;
         parts(root.dataset.view).forEach(el => el.getAnimations().forEach(a => a.cancel()));
         root.dataset.view = view;
+        // a region picked in the chart: its marker and tip, before the map fades in
+        if (view === 'map') {
+            placeMarker(true);
+            placeTip();
+        }
         const toH = stage.offsetHeight;
         const toW = bar.offsetWidth;
         stage.classList.add('is-swapping');
@@ -196,7 +216,11 @@
         swapping = false;
     };
 
-    views.forEach(btn => btn.addEventListener('click', () => swap(btn.dataset.view)));
+    // a tap or a click leaves no focus ring on the button (Enter / Space keep it: detail is 0)
+    views.forEach(btn => btn.addEventListener('click', e => {
+        if (e.detail) btn.blur();
+        swap(btn.dataset.view);
+    }));
     addEventListener('resize', moveGlider);
     if (document.fonts) document.fonts.ready.then(moveGlider);
 
