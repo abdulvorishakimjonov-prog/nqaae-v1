@@ -45,13 +45,48 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 48px;
-        margin: 52px 0 64px;
+        position: relative;
+        margin-top: 52px;
 
         @include devices(lg) {
             flex-direction: column;
             align-items: stretch;
             gap: 32px;
-            margin: 32px 0 40px;
+            margin-top: 32px;
+        }
+    }
+
+    // the toolbar and the card: 14px lower than the map's top (Figma)
+    &-side {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 16px;
+        width: 470px;
+        padding-top: 14px;
+
+        @include devices(lg) {
+            width: 100%;
+            padding-top: 0;
+        }
+    }
+
+    // ---- Diagramma: the map and the card give way to the bar chart
+    &[data-view="chart"] {
+        .regions-map,
+        .regions-card,
+        .regions-pick,
+        .regions-link {
+            display: none;
+        }
+
+        .regions-side {
+            width: auto;
+            margin-left: auto;
+        }
+
+        .regions-bottom {
+            display: grid;
         }
     }
 
@@ -64,55 +99,6 @@
         @include devices(lg) {
             width: min(100%, 720px);
             align-self: center;
-        }
-    }
-
-    // ---- tabs (two rows in Figma) with a white/20% line under them
-    &-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        padding-bottom: 32px;
-        border-bottom: 1px solid rgba(255, 255, 255, .2);
-
-        @include devices(sm) {
-            flex-wrap: nowrap;
-            gap: 8px;
-            margin: 0 calc(var(--gutter) * -1);
-            padding: 0 var(--gutter) 16px;
-            overflow-x: auto;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
-        }
-    }
-
-    &-tab {
-        flex: none;
-        height: 44px;
-        padding: 10px 16px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, .1);
-        color: var(--slate200);
-        white-space: nowrap;
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
-        @include font($size: 18px);
-
-        &:hover {
-            background: rgba(255, 255, 255, .18);
-            color: white;
-        }
-
-        &.is-active {
-            background: var(--main-gradient);
-            color: white;
-        }
-
-        @include devices(sm) {
-            font-size: 16px;
         }
     }
 }
@@ -154,6 +140,71 @@
 
     &.is-active {
         fill: url("#regionsMapActive");
+        stroke: rgba(255, 255, 255, .1);
+    }
+}
+
+// region names (Figma: 16px Outfit Medium, "viloyati" 14px slate-300; the map is drawn at
+// 1.1726px a unit, so the sizes are in map units)
+.regions-map-labels {
+    pointer-events: none;
+
+    text {
+        fill: white;
+        font-family: outfit, sans-serif;
+        font-size: 13.65px;
+        font-weight: 500;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    .regions-map-label-sub {
+        fill: var(--slate300);
+        font-size: 11.94px;
+        font-weight: 400;
+    }
+
+    g {
+        transition: opacity .3s ease;
+
+        &.is-hidden {
+            opacity: 0;
+        }
+    }
+
+    // too small to read on phones
+    @include devices(sm) {
+        display: none;
+    }
+}
+
+// the dashed line from the marker to the card (Figma "Line 77": white/60%, 2px, 6px dashes)
+.regions-link {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s ease;
+
+    &.is-visible {
+        opacity: 1;
+    }
+
+    line {
+        stroke: rgba(255, 255, 255, .6);
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+    }
+
+    circle {
+        fill: white;
+    }
+
+    @include devices(lg) {
+        display: none;
     }
 }
 
@@ -192,16 +243,9 @@
     flex: none;
     flex-direction: column;
     gap: 16px;
-    width: 470px;
-    margin-top: 94px;
     padding: 16px;
     border-radius: 24px;
     background: var(--deep-card);
-
-    @include devices(lg) {
-        width: 100%;
-        margin-top: 0;
-    }
 
     &-total {
         display: flex;
@@ -366,11 +410,12 @@
 }
 
 // ---- bar chart
+// shown in the Diagramma view only (.regions[data-view="chart"])
 .regions-bottom {
-    display: grid;
+    display: none;
     grid-template-columns: minmax(0, 1225fr) minmax(0, 395fr);
     gap: 20px;
-    margin-top: 32px;
+    margin-top: 16px;
 
     @include devices(xl) {
         grid-template-columns: minmax(0, 1fr);
@@ -723,17 +768,146 @@
 }
 
 // ---- the label over the marker (Figma: dark glass tag "Toshkent viloyati")
+// Figma "Frame 1948757357": white/10% (frosted), white/15% border, radius 8, 16px text
 .regions-map-tip {
     rect {
-        fill: rgba(22, 50, 86, .85);
-        stroke: rgba(255, 255, 255, .2);
+        fill: rgba(255, 255, 255, .1);
+        stroke: rgba(255, 255, 255, .15);
+        stroke-width: .85;
     }
 
     text {
         fill: white;
         font-family: outfit, sans-serif;
-        font-size: 13px;
+        font-size: 13.65px;
     }
+}
+
+// ---- toolbar (Figma "Frame 1948757444"): deep-card bar, radius 16, 10px padding
+.regions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--deep-card);
+
+    // phones: the menu over the switch, both full width
+    @include devices(xs) {
+        flex-direction: column;
+        align-items: stretch;
+
+        .regions-pick-toggle {
+            width: 100%;
+        }
+
+        .regions-view-btn {
+            flex: 1;
+            justify-content: center;
+        }
+    }
+}
+
+// the regions menu: a white/10% frosted button, 18px
+.regions-pick-toggle {
+    height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .1);
+    color: white;
+    white-space: nowrap;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: background-color .3s ease;
+    @include font($size: 18px);
+
+    &:hover,
+    &[aria-expanded="true"] {
+        background: rgba(255, 255, 255, .18);
+    }
+
+    @include devices(sm) {
+        font-size: 16px;
+    }
+}
+
+.regions-pick .regions-filter-menu {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+// Xarita / Diagramma: a white/10% track, the picked one in the brand gradient. With the script
+// the gradient is one glider that slides under the picked button.
+.regions-view {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 3px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .1);
+
+    &-btn {
+        position: relative;
+        z-index: 1;
+        gap: 6px;
+        height: 38px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        color: white;
+        white-space: nowrap;
+        transition: background-color .3s ease;
+        @include font($size: 18px);
+
+        img {
+            width: 20px;
+            height: 20px;
+        }
+
+        &:hover:not(.is-active) {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        &.is-active {
+            background: var(--main-gradient);
+        }
+
+        @include devices(sm) {
+            font-size: 16px;
+        }
+    }
+
+    &-glider {
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        left: 0;
+        width: 0;
+        border-radius: 9px;
+        background: var(--main-gradient);
+        opacity: 0;
+        transition:
+            transform .5s cubic-bezier(.22, 1, .36, 1),
+            width .5s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    &.has-glider &-glider {
+        opacity: 1;
+    }
+
+    &.has-glider &-btn.is-active {
+        background: transparent;
+    }
+}
+
+// the views' box while its height eases from one view to the other
+.regions-stage.is-swapping {
+    overflow: hidden;
+}
+
+.regions-bar.is-swapping {
+    overflow: hidden;
 }
 
 // ---- Top 20 universities (Figma "Frame 1948757431"): 131px under the bar chart, a head, then a

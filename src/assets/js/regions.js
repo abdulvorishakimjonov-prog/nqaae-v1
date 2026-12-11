@@ -1,34 +1,76 @@
 /* Home: regional statistics.
-   A region can be picked on the map, in the tabs or in the bar chart; all three stay in
-   step. The picked region is painted with the brand gradient, the marker moves to its
-   centre and the card shows its name and total ("O'zbekiston Respublikasi" = the whole
-   country: nothing painted, the marker hidden, the republic total back in the card).
+   A region can be picked on the map, in the "Barcha hududlar" menu or in the bar chart; all
+   three stay in step. The picked region is painted with the brand gradient, its name moves
+   from the map into the tip over the marker, a dashed line runs from the marker to the card
+   and the card shows its name and total ("O'zbekiston Respublikasi" = the whole country:
+   nothing painted, the marker and the line hidden, the republic total back in the card).
+   "Xarita" / "Diagramma" swap the map and the card for the bar chart.
    The filter only marks the picked type for now: the numbers come from the backend later. */
 (() => {
     const root = document.querySelector('[data-regions]');
     if (!root) return;
 
+    const NAMES = {
+        'uz-tk': 'Toshkent shahri', 'uz-to': 'Toshkent viloyati', 'uz-qr': 'Qoraqalpog’iston Respublikasi',
+    };
+
     const areas = [...root.querySelectorAll('.regions-map-area')];
-    const tabs = [...root.querySelectorAll('.regions-tab')];
+    const labels = [...root.querySelectorAll('.regions-map-labels [data-region]')];
+    const picks = [...root.querySelectorAll('.regions-pick [data-region]')];
     const rows = [...root.querySelectorAll('.regions-row')];
     const marker = root.querySelector('.regions-map-marker');
     const label = root.querySelector('[data-regions-label]');
     const total = root.querySelector('[data-regions-total]');
     const tip = root.querySelector('[data-regions-tip]');
+    const card = root.querySelector('.regions-card-total');
+    const link = root.querySelector('.regions-link');
+    const linkLine = root.querySelector('[data-regions-link-line]');
+    const linkDot = root.querySelector('[data-regions-link-dot]');
 
     const republic = { label: label.textContent, total: total.textContent };
+    let current = 'all';
+
+    // the line: from the marker's dot to the card's left edge, 30px below its top (Figma)
+    const drawLink = () => {
+        const show = current !== 'all' && root.dataset.view !== 'chart' && getComputedStyle(link).display !== 'none';
+        link.classList.toggle('is-visible', show);
+        if (!show) return;
+        const base = link.getBoundingClientRect();
+        const dot = marker.querySelector('circle').getBoundingClientRect();
+        const end = card.getBoundingClientRect();
+        const x1 = dot.left + dot.width / 2 - base.left;
+        const y1 = dot.top + dot.height / 2 - base.top;
+        const x2 = end.left - base.left;
+        const y2 = end.top + 30 - base.top;
+        linkLine.setAttribute('x1', x1);
+        linkLine.setAttribute('y1', y1);
+        linkLine.setAttribute('x2', x2);
+        linkLine.setAttribute('y2', y2);
+        linkDot.setAttribute('cx', x2);
+        linkDot.setAttribute('cy', y2);
+    };
+
+    // follow the marker while it glides to the new region (.6s in the CSS)
+    let raf = 0;
+    const followLink = () => {
+        cancelAnimationFrame(raf);
+        const until = performance.now() + 700;
+        const step = () => {
+            drawLink();
+            if (performance.now() < until) raf = requestAnimationFrame(step);
+        };
+        step();
+    };
 
     const select = region => {
+        current = region;
         const area = areas.find(el => el.dataset.region === region);
         const row = rows.find(el => el.dataset.region === region);
 
         areas.forEach(el => el.classList.toggle('is-active', el === area));
         rows.forEach(el => el.classList.toggle('is-active', el === row));
-        tabs.forEach(el => {
-            const active = el.dataset.region === region;
-            el.classList.toggle('is-active', active);
-            el.setAttribute('aria-pressed', active);
-        });
+        labels.forEach(el => el.classList.toggle('is-hidden', el.dataset.region === region));
+        picks.forEach(el => el.classList.toggle('is-active', el.dataset.region === region));
 
         if (area) {
             // keep the painted region above its neighbours so its border is not cut
@@ -36,11 +78,12 @@
             const box = area.getBBox();
             marker.style.transform = `translate(${box.x + box.width / 2}px, ${box.y + box.height / 2}px)`;
             marker.classList.remove('is-hidden');
-            const name = area.querySelector('title').textContent;
+            const short = area.querySelector('title').textContent;
+            const name = NAMES[region] || `${short} viloyati`;
             label.textContent = `${name} bo‘yicha`;
             if (tip) {
                 tip.textContent = name;
-                const width = tip.getComputedTextLength() + 20;
+                const width = tip.getComputedTextLength() + 17;
                 const box = tip.previousElementSibling;
                 box.setAttribute('x', -width / 2);
                 box.setAttribute('width', width);
@@ -51,24 +94,117 @@
             label.textContent = republic.label;
             total.textContent = republic.total;
         }
+        followLink();
     };
 
     areas.forEach(el => el.addEventListener('click', () => select(el.dataset.region)));
-    [...tabs, ...rows].forEach(el => el.addEventListener('click', () => select(el.dataset.region)));
+    [...picks, ...rows].forEach(el => el.addEventListener('click', () => select(el.dataset.region)));
 
-    // phones: the tab row scrolls sideways; bring the picked tab to the middle
-    tabs.forEach(el => el.addEventListener('click', () => {
-        const row = el.parentElement;
-        if (row.scrollWidth <= row.clientWidth) return;
-        row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
-    }));
+    // ---- Xarita / Diagramma
+    // The gradient glider slides under the picked button. The old view fades out and lifts a
+    // little, the box eases to the new view's height (the toolbar to its new width), then the
+    // new view comes up and fades in piece by piece; the chart's bars grow from nothing.
+    const views = [...root.querySelectorAll('.regions-view-btn')];
+    const viewTrack = root.querySelector('.regions-view');
+    const glider = root.querySelector('.regions-view-glider');
+    const stage = root.querySelector('.regions-stage');
+    const bar = root.querySelector('.regions-bar');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+    let swapping = false;
 
-    const active = tabs.find(el => el.classList.contains('is-active'));
-    select(active ? active.dataset.region : 'all');
+    const moveGlider = () => {
+        const btn = views.find(el => el.classList.contains('is-active'));
+        if (!btn || !glider) return;
+        glider.style.width = `${btn.offsetWidth}px`;
+        glider.style.transform = `translateX(${btn.offsetLeft}px)`;
+    };
+    if (glider) {
+        // place it before the transitions are on, then show it
+        glider.style.transition = 'none';
+        moveGlider();
+        glider.getBoundingClientRect();
+        glider.style.transition = '';
+        viewTrack.classList.add('has-glider');
+    }
+
+    const parts = view => view === 'chart'
+        ? [...root.querySelectorAll('.regions-table, .regions-accr')]
+        : [...root.querySelectorAll('.regions-map, .regions-card, .regions-pick')];
+
+    const growBars = () => {
+        root.querySelectorAll('.regions-row-bar span, .regions-accr-bar span').forEach((el, i) => el.animate(
+            [{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transform: 'scaleX(1)', transformOrigin: 'left' }],
+            { duration: 900, delay: 150 + i * 35, easing: EASE, fill: 'backwards' },
+        ));
+    };
+
+    const swap = async view => {
+        if (swapping || root.dataset.view === view) return;
+        swapping = true;
+        views.forEach(el => {
+            el.classList.toggle('is-active', el.dataset.view === view);
+            el.setAttribute('aria-pressed', el.dataset.view === view);
+        });
+        moveGlider();
+
+        if (still.matches) {
+            root.dataset.view = view;
+            drawLink();
+            swapping = false;
+            return;
+        }
+
+        // out
+        link.classList.remove('is-visible');
+        await Promise.all(parts(root.dataset.view).map(el => el.animate(
+            [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px)' }],
+            { duration: 220, easing: 'ease-in', fill: 'forwards' },
+        ).finished));
+
+        // swap, then ease the box and the toolbar from their old size to the new one
+        const fromH = stage.offsetHeight;
+        const fromW = bar.offsetWidth;
+        parts(root.dataset.view).forEach(el => el.getAnimations().forEach(a => a.cancel()));
+        root.dataset.view = view;
+        const toH = stage.offsetHeight;
+        const toW = bar.offsetWidth;
+        stage.classList.add('is-swapping');
+        bar.classList.add('is-swapping');
+        const sizes = [
+            stage.animate([{ height: `${fromH}px` }, { height: `${toH}px` }], { duration: 500, easing: EASE }),
+            bar.animate([{ width: `${fromW}px` }, { width: `${toW}px` }], { duration: 500, easing: EASE }),
+        ];
+        moveGlider();
+
+        // in
+        parts(view).forEach((el, i) => el.animate(
+            [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 550, delay: 120 + i * 90, easing: EASE, fill: 'backwards' },
+        ));
+        if (view === 'chart') growBars();
+
+        await Promise.all(sizes.map(a => a.finished));
+        stage.classList.remove('is-swapping');
+        bar.classList.remove('is-swapping');
+        if (view === 'map') followLink();
+        swapping = false;
+    };
+
+    views.forEach(btn => btn.addEventListener('click', () => swap(btn.dataset.view)));
+    addEventListener('resize', moveGlider);
+    if (document.fonts) document.fonts.ready.then(moveGlider);
+
+    addEventListener('resize', drawLink);
+    // the labels' font may arrive late and move nothing, but the card's text can
+    if (document.fonts) document.fonts.ready.then(drawLink);
+
+    // as in Figma: Toshkent viloyati picked to begin with
+    select('uz-to');
 
     // ---- filter by type
     const filterLabel = root.querySelector('[data-regions-filter-label]');
-    const filterItems = [...root.querySelectorAll('.regions-filter-item')];
+    const filterItems = [...root.querySelectorAll('.regions-table .regions-filter-item')];
     filterItems.forEach(item => item.addEventListener('click', () => {
         filterItems.forEach(el => el.classList.toggle('is-active', el === item));
         filterLabel.textContent = item.textContent.trim();

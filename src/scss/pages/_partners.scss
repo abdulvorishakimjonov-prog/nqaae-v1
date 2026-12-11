@@ -1,104 +1,177 @@
 @use '../config/mixins' as *;
 
-// Figma "Frame 1948757368": slate-100 band (100px above and below), centred head, then two
-// rows of white logo cards (280 x 150, radius 16, 16px apart) that run without end:
-// the first to the left, the second to the right (Figma motion: 1024px in 10s, linear).
+// Figma "Frame 1948757432": centred head, then a 410px stage: three rows of grey logos
+// (60px high, 52px apart, rows 56px apart, from 83px down) running without end, white fades
+// towards both ends, and in the middle a frosted 356 x 410 card with the NQAAE logo that
+// shows the same rows in colour (Figma motion: 1126px in 20s, linear, the middle row the
+// other way).
+// Both sets of rows sit on the stage centre, start --offset left of it and run on the same
+// clock, so a logo under the card lines up with its grey twin outside. Each list is written
+// three times and moves by one list, which keeps the rows full at any screen width.
 .partners {
-    padding: 100px 0;
-    background: var(--slate100);
+    --logo-h: 60px;
+    --logo-gap: 52px;
+    --row-gap: 56px;
+    --rows-top: 83px;
+    --stage-h: 410px;
+    --lens-w: 356px;
+    --offset: 3000px;
+    // one list: 2002px of logos + 11 gaps of 52px = 2574px, at Figma's 56.3px/s
+    --duration: 45.7s;
 
     @include devices(md) {
-        padding: 64px 0;
+        --logo-h: 40px;
+        --logo-gap: 36px;
+        --row-gap: 36px;
+        --rows-top: 76px;
+        --stage-h: 316px;
+        --lens-w: 260px;
+        --offset: 2000px;
     }
 
-    .section-label {
-        background: white;
-        box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
+    &-stage {
+        position: relative;
+        height: var(--stage-h);
+        margin-top: 32px;
+        overflow: hidden;
     }
 
     &-rows {
-        position: relative;
+        position: absolute;
+        top: var(--rows-top);
+        left: 50%;
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        margin-top: 32px;
-        overflow: hidden;
+        gap: var(--row-gap);
+        margin-left: calc(var(--offset) * -1);
+    }
 
-        // slate fades at both ends (Figma: 140px)
-        &::before,
-        &::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            z-index: 1;
-            width: 140px;
-            background: linear-gradient(90deg, var(--slate100) 0%, rgba(241, 245, 249, 0) 100%);
-
-            @include devices(sm) {
-                width: 48px;
-            }
-        }
-
-        &::before {
-            left: 0;
-        }
-
-        &::after {
-            right: 0;
-            scale: -1 1;
-        }
+    &-row {
+        height: var(--logo-h);
     }
 
     &-track {
         display: flex;
         width: max-content;
-    }
-
-    // one set: 10 cards x 296px = 2960px, at Figma's 102.4px/s
-    &-list {
-        display: flex;
-        flex: none;
-        gap: 16px;
-        padding-right: 16px;
-        animation: partnersRun 29s linear infinite;
+        animation: partnersRun var(--duration) linear infinite;
 
         @media (prefers-reduced-motion: reduce) {
             animation: none;
         }
     }
 
-    &-row--reverse &-list {
+    &-row--reverse &-track {
         animation-direction: reverse;
     }
 
-    &-rows:hover &-list {
+    &-stage:hover &-track {
         animation-play-state: paused;
+    }
+
+    &-list {
+        display: flex;
+        flex: none;
+        gap: var(--logo-gap);
+        align-items: center;
+        padding-right: var(--logo-gap);
+    }
+
+    // white fades from both ends to the card's edges (two layers in Figma)
+    &-fade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            linear-gradient(90deg, white 0%, rgba(255, 255, 255, 0) calc(50% - var(--lens-w) / 2)),
+            linear-gradient(90deg, white 0%, rgba(255, 255, 255, 0) calc(50% - var(--lens-w) / 2)),
+            linear-gradient(270deg, white 0%, rgba(255, 255, 255, 0) calc(50% - var(--lens-w) / 2));
+    }
+
+    // the frosted card: white/40%, slate-200 border and inner glow, radius 32
+    &-lens {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: var(--lens-w);
+        height: 100%;
+        overflow: hidden;
+        border: 2px solid var(--slate200);
+        border-radius: 32px;
+        background: rgba(255, 255, 255, .4);
+        box-shadow: inset 0 0 15px var(--slate200);
+        translate: -50% 0;
+
+        // the rows inside start from the same centre as the grey ones (less the border)
+        .partners-rows {
+            top: calc(var(--rows-top) - 2px);
+        }
+
+        .partner-logo {
+            opacity: 1;
+            filter: none;
+        }
+
+        &-logo {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            display: flex;
+            gap: 6.5px;
+            align-items: center;
+            translate: -50% 0;
+
+            img:first-child {
+                width: 42px;
+                height: auto;
+            }
+
+            img:last-child {
+                width: 64px;
+                height: auto;
+            }
+
+            @include devices(md) {
+                top: 14px;
+            }
+        }
+    }
+
+    // the light round the card's border: an svg over the card (main.js draws the path)
+    &-light {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: var(--lens-w);
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+        translate: -50% 0;
+
+        path {
+            fill: none;
+            stroke-width: 2;
+        }
     }
 }
 
-.partner-card {
-    display: flex;
+// a grey logo (Figma: luminosity blend at 40% on white)
+.partner-logo {
     flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 280px;
-    height: 150px;
-    overflow: hidden;
-    border-radius: 16px;
-    background: white;
+    width: calc(var(--w) * var(--logo-h) / 60);
+    height: var(--logo-h);
+    opacity: .4;
+    filter: grayscale(1);
 
     img {
-        width: 230px;
-        height: auto;
-        object-fit: contain;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
     }
 
-    // GIZ: the Figma crop of the wide picture (230 x 61 window)
-    &-crop {
+    // GIZ: the Figma crop of the wide picture
+    &--crop {
         position: relative;
-        width: 230px;
-        height: 61px;
         overflow: hidden;
 
         img {
@@ -107,27 +180,13 @@
             left: 0;
             width: 111.11%;
             max-width: none;
-            height: 132.79%;
-        }
-    }
-
-    @include devices(sm) {
-        width: 220px;
-        height: 118px;
-
-        img {
-            width: 180px;
-        }
-
-        &-crop {
-            width: 180px;
-            height: 48px;
+            height: 135%;
         }
     }
 }
 
 @keyframes partnersRun {
     to {
-        transform: translateX(-100%);
+        transform: translateX(calc(100% / -3));
     }
 }

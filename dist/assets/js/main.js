@@ -133,6 +133,91 @@ function initWireLights() {
     })
 }
 
+// Partners: the Figma light piece (66 long, the same gradient as the scheme wires) runs round
+// the border of the frosted card without end, clockwise from the top middle. The path follows
+// the middle of the 2px border; it is drawn again when the card changes size. Slices as on the
+// wires (each a dash in its own colour), but every dash pattern is exactly one lap long, so
+// moving the offset by one lap loops without a seam.
+function initPartnersLight() {
+    const svg = document.querySelector('.partners-light')
+    if (!svg) return
+
+    const SVG = 'http://www.w3.org/2000/svg'
+    const PIECE = 66
+    const SLICES = 30
+    const SPEED = 160 // px a second
+    const STOPS = [
+        [0, [62, 123, 182, 0]],
+        [.4665, [78, 155, 230, 1]],
+        [.7725, [44, 195, 211, 1]],
+        [1, [25, 232, 183, 1]],
+    ]
+    const colorAt = t => {
+        let i = 1
+        while (i < STOPS.length - 1 && t > STOPS[i][0]) i++
+        const [p0, c0] = STOPS[i - 1]
+        const [p1, c1] = STOPS[i]
+        const k = (t - p0) / (p1 - p0)
+        const c = c0.map((v, j) => v + (c1[j] - v) * k)
+        return `rgba(${c.slice(0, 3).map(Math.round).join(',')},${c[3].toFixed(3)})`
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let size = ''
+    let animations = []
+
+    const draw = () => {
+        const w = svg.clientWidth
+        const h = svg.clientHeight
+        if (!w || !h || size === `${w}x${h}`) return
+        size = `${w}x${h}`
+
+        // keep the place in the lap when the card is drawn again
+        const progress = animations[0] ? (animations[0].currentTime % animations[0].effect.getTiming().duration) / animations[0].effect.getTiming().duration : 0
+        animations.forEach(a => a.cancel())
+        animations = []
+        svg.querySelectorAll('g').forEach(g => g.remove())
+
+        const r = 31
+        const x0 = 1, y0 = 1, x1 = w - 1, y1 = h - 1
+        const d = `M${w / 2} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${y1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}`
+            + `H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}Z`
+        const probe = document.createElementNS(SVG, 'path')
+        probe.setAttribute('d', d)
+        svg.append(probe)
+        const lap = probe.getTotalLength()
+        probe.remove()
+
+        const step = PIECE / SLICES
+        const duration = lap / SPEED * 1000
+        const layer = glow => {
+            const g = document.createElementNS(SVG, 'g')
+            if (glow) g.setAttribute('filter', 'url(#partnersLightBlur)')
+            for (let i = 0; i < SLICES; i++) {
+                const slice = document.createElementNS(SVG, 'path')
+                slice.setAttribute('d', d)
+                slice.setAttribute('stroke', colorAt((i + .5) / SLICES))
+                // the gap up to this slice, the slice (a hair longer to hide seams), the rest of the lap
+                const dash = step + .3
+                slice.setAttribute('stroke-dasharray', `0 ${i * step} ${dash} ${lap - i * step - dash}`)
+                if (!still) {
+                    const animation = slice.animate([
+                        { strokeDashoffset: '0px' },
+                        { strokeDashoffset: `${-lap}px` },
+                    ], { duration, iterations: Infinity })
+                    animation.currentTime = progress * duration
+                    animations.push(animation)
+                }
+                g.append(slice)
+            }
+            return g
+        }
+        svg.append(layer(true), layer(false))
+    }
+
+    draw()
+    new ResizeObserver(draw).observe(svg)
+}
+
 // Quote flag: waves behind the portrait. The flag is cut into thin upright strips, each holding
 // a copy of the picture placed exactly over the hidden original (so the Figma crop, and the
 // cover-crop on tablets, stay as they are); CSS moves the strips up and down one after another.
@@ -188,6 +273,7 @@ function initFlagWave() {
 function initAppOnContentLoaded() {
     initHeader()
     initWireLights()
+    initPartnersLight()
     initFlagWave()
     initLang()
 }

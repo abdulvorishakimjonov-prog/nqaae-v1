@@ -1,4 +1,4 @@
-<section class="regions" data-regions>
+<section class="regions" data-regions data-view="map">
     <img class="regions-world" src="@/images/map-world.svg" alt="" aria-hidden="true">
 
     <div class="container regions-container">
@@ -11,6 +11,8 @@
                 bo‘yicha taqsimoti bilan tanishing.</p>
         </div>
 
+        <!-- both views; regions.js eases its height when they swap -->
+        <div class="regions-stage">
         <div class="regions-top">
             <div class="regions-map">
                 <!-- Uzbekistan map (Figma "map (2) 1"). Regions are paths with data-region (ISO 3166-2 code);
@@ -28,7 +30,7 @@
                             <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
                             <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
                         </filter>
-                        <linearGradient id="regionsMapActive" x1="1" y1="0" x2="0" y2="0">
+                        <linearGradient id="regionsMapActive" x1=".91" y1=".05" x2=".07" y2=".69">
                             <stop stop-color="#19AE8B"/>
                             <stop offset=".5" stop-color="#23939F"/>
                             <stop offset="1" stop-color="#3E7BB6"/>
@@ -57,96 +59,177 @@
                         <path class="regions-map-area" data-region="uz-to" d="M829.531 252.696L829.356 252.252L828.595 251.656L827.671 251.211L823.776 247.704L822.676 247.072L820.629 246.827L819.202 246.008L818.664 245.985L817.658 246.231L816.325 246.815L814.863 248.171L814.067 248.207L812.968 247.809L812.476 247.856L810.406 250.475L809.213 251.282L808.09 251.784L806.71 252.825L805.891 252.848L804.651 251.667L804.043 251.854L803.364 252.509L802.58 253.363L801.598 254.976L800.639 255.748L799.995 256.8L798.849 257.712L797.972 258.987L797.796 260.46L796.732 262.564L795.445 266.06L795.504 266.294L795.246 266.855L794.381 267.159L793.889 267.136L792.451 265.815L791.573 265.569L791.398 264.832L791.526 262.95L790.883 261.886L787.912 260.261L784.765 257.49L784.333 257.303L783.525 257.467L783.093 258.004L782.742 260.483L782.484 260.916L781.35 261.933L780.999 262.74L779.151 263.862L778.788 264.447L778.94 265.815L779.338 267.44L779.244 268.703L778.028 269.568L776.905 269.93L776.332 270.573L775.7 270.55L774.343 271.193L773.302 272.713L772.05 273.765L771.536 274.654L770.67 277.004L769.98 278.185L766.248 280.055L764.681 281.178L763.827 283.68L763.453 284.031L763.067 284.171L762.646 284.031L762.459 283.692L762.517 283.037L762.073 282.253L761.616 282.172L760.821 282.405L760.517 282.768L758.587 287.433L755.159 288.836L753.756 287.62L752.89 287.234H752.305L750.352 288.462L747.966 288.848L747.673 288.696L746.69 288.848L746.328 289.082L746.094 289.596L745.474 290.216L744.679 290.601L741.474 291.361L740.865 291.63L739.438 292.963L739.099 293.56L737.988 294.39L736.467 296.015L735.999 296.646L735.414 298.47L735.145 298.798L734.28 299.242L732.853 299.651L732.408 299.581L732.022 299.721L730.057 301.393L729.273 302.679L729.297 303.287L729.683 303.919L731.051 304.807L730.653 305.988L730.174 306.234L727.589 305.824L726.969 306.093L725.998 306.14L724.466 306.549L723.916 306.526L722.746 305.848L722.091 305.684L720.804 305.836L720.383 305.696L718.629 306.07L717.283 306.877L716.535 309.098L716.02 309.683L713.412 311.156L712.078 314.476L711.306 315.014L710.71 314.944L710.019 314.266L709.68 314.126L709.084 314.313L706.768 317.902L706.545 321.071L706.276 321.503L704.65 322.871L704.299 324.976L704.054 325.139L703.059 324.964L702.264 325.502L701.504 326.507L699.854 328.109L698.065 330.471L697.199 331.816L696.638 333.102L694.696 335.545L693.854 337.498L693.678 339.263L693.479 339.673L691.924 341.087L689.783 341.929L688.566 342.935L694.251 349.388L698.31 353.446L704.065 358.637L709.575 363.208L710.3 363.302L713.844 368.248L713.26 373.743L712.254 379.963L711.072 385.762L711.084 387.001L711.248 387.726L711.832 388.966L711.54 394.496L714.523 394.753L715.271 394.695L716.5 395.127L717.775 395.022L718.675 394.73L720.196 395.092L722.489 395.139L723.799 395.864L724.36 395.396L723.378 392.918L722.898 392.426L721.284 392.111L720.804 391.62L721.085 390.626L720.676 389.948L720.886 389.223L722.933 389.503L723.904 389.433L725.226 388.182L725.238 387.118L725.624 386.475L725.6 385.061L724.384 384.09L723.892 383.506L723.904 382.535L723.565 381.588L723.097 381.179L723.378 380.185L722.828 379.963L722.114 377.543L721.623 376.958L721.635 375.988L722.044 375.508L722.091 374.62L721.319 373.953L719.752 371.79L719.67 371.404L719.986 370.656L721.81 369.428L723.939 369.148L724.957 369.347L725.308 369.253L725.612 368.937L725.577 368.727L726.045 367.85L726.606 367.581L726.91 366.096L726.255 364.658L725.858 363.337L726.103 359.233L726.173 358.859L726.559 358.403L726.793 357.292L728.946 354.264L730.864 354.03L731.636 354.416L734.595 355.234L736.011 355.41L736.888 356.275L737.882 358.274L738.175 359.666L738.818 360.578L740.292 361.63L741.146 362.659L741.953 362.787L742.421 363.033L743.006 364.553L743.357 365.032L744.129 365.208L746.024 365.079L747.112 364.389L748.749 360.858L749.276 360.391L750.106 360.145L751.779 360.624L752.13 360.589L753.229 359.408L754.528 358.637L755.031 358.625L756.891 359.771L757.136 359.783L758.517 358.473L759.406 357.9L761.78 357.561L762.751 357.14L763.991 356.088L765.664 355.433L768.448 352.721L768.81 352.206L769.138 351.189L769.711 350.499L770.401 350.371L771.606 350.85L772.939 351.06L774.647 349.961L775.677 349.505L776.519 348.313L778.437 347.155L779.841 347.12L780.636 346.851L781.069 346.43L781.666 345.25L781.677 344.829L781.338 343.741L781.514 342.899L782.309 341.941L782.344 341.052L782.695 340.432L782.367 338.936L782.496 338.398L782.941 338.071L783.408 336.972L784.052 336.27L785.573 335.662L786.777 335.954L786.543 335.463L786.719 334.435L786.684 332.388L786.403 329.664L785.631 328.098L783.397 325.034L782.613 316.499L786.087 311.694L786.883 309.437L786.309 308.256L785.748 307.602L784.754 306.947L783.338 305.251L781.97 305.111L781.385 304.503L780.648 302.784L780.18 302.469L778.648 301.814L777.396 301.604L776.261 301.674L775.653 302.001L774.694 302.118L773.594 301.837L772.132 301.943L771.395 301.51L771.208 301.077L771.009 299.628L771.103 297.324L771.43 296.459L771.91 295.781L773.396 295.15L774.203 295.009L775.7 295.138L777.642 293.337L779.162 293.396L780.157 292.928L781.923 291.221L782.601 290.169L782.952 289.9L785.374 288.579L786.005 288.392L787.947 287.071L788.731 285.504L788.836 282.92L789.117 282.347L789.842 281.657L791.292 281.002L793.831 279.225L794.217 277.811L795.527 276.875L795.96 276.384L796.825 274.595L798.054 273.333L799.446 272.666L800.206 272.608L801.235 272.982L801.715 272.97L801.914 272.748L802.113 271.789L802.37 271.555L803.165 272.093L804.382 272.514L805.411 272.526L805.914 272.35L806.955 271.298L807.306 270.702L807.493 268.574L806.429 266.727L806.827 265.674L807.587 264.903L807.727 264.049L807.926 263.71L808.628 263.371H809.564L811.751 264.587L812.699 264.821H813.599L814.828 264.213L816.337 262.927L817.132 262.576L819.191 260.46L820.138 260.097L823.273 257.104L824.536 256.625L825.496 256.59L826.981 256.952L827.449 256.227L828.268 255.596L828.794 255.385L829.028 255.058L829.145 253.222L829.531 252.696ZM728.677 312.828L728.256 313.366L728.361 314.137L727.905 314.079L727.717 314.207L727.378 315.003L727.32 315.564L727.483 315.961L727.086 316.254L726.524 317.13L727.191 318.007L727.39 318.65V319.691L727.214 320.334L726.103 321.667L725.717 321.936L724.969 322.041L724.547 321.749L724.044 320.661L724.232 320.182L723.389 319.913L722.126 319.808L720.863 320.825L720.839 321.386L720.173 321.468L719.366 321.304L719.167 321.012L718.746 321.281L718.558 321.223L718.172 320.241L717.611 319.948L717.225 320.159L716.886 319.913L715.798 319.644L715.693 319.247L715.833 317.54L715.997 316.522L716.523 315.061L716.64 314.079L718.044 312.536H718.208L718.324 312.746L719.529 312.992L720.5 312.559L720.804 312.161L721.05 312.138L722.922 313.12L723.588 312.992L724.232 313.307L724.653 312.536L725.483 312.617L726.302 311.741L727.004 311.612L727.448 310.887L727.975 310.758L728.022 311.589L728.618 312.126L728.677 312.828Z"><title>Toshkent vil</title></path>
                         <path class="regions-map-area" data-region="uz-xo" d="M334.499 365.175L333.025 361.831L332.417 360.954L331.61 360.241L331.259 359.294L331.072 356.055L330.533 355.19L330.229 353.985L328.802 351.6L328.697 350.174L328.884 348.794L328.802 346.479L328.627 345.918L328.334 342.586L328.603 340.692L328.346 340.224L327.749 339.978L327.539 339.137L327.562 338.388L327.223 337.441L326.358 336.342L324.638 335.43L323.971 335.302L323.445 334.998L323.094 334.343L323.316 333.244L322.883 332.016L322.334 330.999L320.907 330.146L318.707 327.831L317.386 327.433L315.643 326.252L313.268 323.434L312.707 323.084L311.221 322.932L310.449 322.663L309.876 322.265L309.396 321.821L309.069 320.71L308.624 319.868L307.63 319.12L307.08 319.108L305.56 319.775L303.489 319.611L302.624 319.354L300.74 318.302L298.682 317.963L298.073 318.009L297.524 318.372L296.564 320.09L296.635 323.189L296.108 324.124L295.781 325.96L295.278 327.024L294.868 327.48L294.295 327.866L293.067 328.053L292.891 328.216L290.938 328.439L290.552 328.322L289.008 328.38L288.774 328.228L288.446 328.345L287.628 328.158L284.001 326.428L281.51 323.82L281.112 323.645L278.761 323.855L277.217 322.031L271.474 321.774L270.982 322.02L269.766 321.938L267.216 322.312L264.198 322.172L262.233 322.534L257.636 322.546L252.068 322.897L251.038 322.838L247.997 323.341L246.886 323.271L246.044 322.99L242.254 320.722L238.85 317.682L231.703 312.806L227.761 310.55L226.404 309.334L225.737 307.884L225.714 307.077L225.901 306.154L225.947 302.658L226.275 300.483L226.719 299.536L229.223 297.198L229.515 296.484V295.117L229.199 294.076L227.878 291.714L226.532 289.925L224.368 286.546L223.924 284.793L224.532 283.343L225.187 280.712L225.468 280.548L225.831 280.572L226.883 281.145L228.053 281.121L230.369 281.963L231.667 282.583L233.165 283.81L234.557 283.775L235.469 284.512L236.428 284.828L236.732 284.36L237.586 284.372L237.89 284.185L237.926 283.67L237.317 282.852L235.995 281.811L234.639 280.268L233.176 279.601L231.246 279.169L229.62 278.152L228.731 277.158L228.369 276.316L231.492 270.201L233.715 269.207L238.698 267.582L244.874 268.892L245.33 269.453L245.517 270.131L245.564 273.218L246.044 276.082L249.646 282.384L250.091 282.934L250.863 283.694L251.682 284.056L257.729 289.703L261.648 294.263L263.484 296.028L273.111 304.575L280.083 309.883L281.732 310.562L284.259 310.982L285.124 311.322L285.955 312.035L288.306 314.689L288.739 315.706L289.043 317.062L291.675 318.746H293.418L294.26 317.857L294.857 315.659L296.225 312.97L297.138 311.941L298.763 311.041L299.489 310.807L303.045 310.819L313.514 313.227L317.631 315.402L321.234 317.635L330.592 327.936L332.347 331.174L337.681 339.838L337.996 340.095L338.757 340.318L341.74 338.891L345.529 342.785L352.443 350.595L353.238 351.939L353.203 353.74L352.279 358.183L346.91 364.181L339.564 373.078L334.499 365.175Z"><title>Xorazm</title></path>
                     </g>
+                    <!-- region names (Figma: 16px Outfit Medium white, "viloyati" 14px slate-300);
+                         the picked region hides its own, the tip over the marker names it -->
+                    <g class="regions-map-labels" aria-hidden="true">
+                        <g data-region="uz-qr">
+                            <text x="154.9" y="165.4">Qoraqalpog’iston R</text>
+                        </g>
+                        <g data-region="uz-xo">
+                            <text x="255.2" y="295.1">Xorazm</text>
+                            <text class="regions-map-label-sub" x="255.2" y="311.3">viloyati</text>
+                        </g>
+                        <g data-region="uz-nw">
+                            <text x="457.3" y="243.9">Navoiy</text>
+                            <text class="regions-map-label-sub" x="457.3" y="260.1">viloyati</text>
+                        </g>
+                        <g data-region="uz-bu">
+                            <text x="418" y="392.3">Buxoro</text>
+                            <text class="regions-map-label-sub" x="418" y="408.5">viloyati</text>
+                        </g>
+                        <g data-region="uz-sa">
+                            <text x="572.4" y="417">Samarqand</text>
+                            <text class="regions-map-label-sub" x="572.4" y="433.2">viloyati</text>
+                        </g>
+                        <g data-region="uz-ji">
+                            <text x="628.7" y="371">Jizzax</text>
+                            <text class="regions-map-label-sub" x="628.7" y="387.2">viloyati</text>
+                        </g>
+                        <g data-region="uz-si">
+                            <text x="688.4" y="371.8">Sirdaryo</text>
+                            <text class="regions-map-label-sub" x="688.4" y="388">viloyati</text>
+                        </g>
+                        <g data-region="uz-to">
+                            <text x="733.1" y="272">Toshkent</text>
+                            <text class="regions-map-label-sub" x="733.1" y="288.2">viloyati</text>
+                        </g>
+                        <g data-region="uz-ng">
+                            <text x="827.8" y="331.7">Namangan</text>
+                            <text class="regions-map-label-sub" x="827.8" y="347.9">viloyati</text>
+                        </g>
+                        <g data-region="uz-fa">
+                            <text x="832.1" y="372.7">Farg’ona</text>
+                            <text class="regions-map-label-sub" x="832.1" y="388.9">viloyati</text>
+                        </g>
+                        <g data-region="uz-an">
+                            <text x="893.9" y="347.9">Andijon</text>
+                            <text class="regions-map-label-sub" x="893.9" y="364.1">viloyati</text>
+                        </g>
+                        <g data-region="uz-qa">
+                            <text x="546.8" y="486.1">Qashqadaryo</text>
+                            <text class="regions-map-label-sub" x="546.8" y="502.3">viloyati</text>
+                        </g>
+                        <g data-region="uz-su">
+                            <text x="624" y="547.5">Surxondaryo</text>
+                            <text class="regions-map-label-sub" x="624" y="563.7">viloyati</text>
+                        </g>
+                    </g>
                     <g class="regions-map-marker is-hidden" transform="translate(624 372.5)">
                         <rect class="regions-map-marker-ring" x="-9.444" y="-9.444" width="18.889" height="18.889" rx="9.444" stroke="white" stroke-width="1.111"/>
                         <circle r="5.926" fill="white"/>
                         <!-- the region name over the dot (regions.js writes it and fits the box) -->
-                        <g class="regions-map-tip" transform="translate(0 -30)">
-                            <rect x="-50" y="-14" width="100" height="28" rx="8"/>
+                        <g class="regions-map-tip" transform="translate(0 -32.8)">
+                            <rect x="-60" y="-17.9" width="120" height="35.8" rx="6.8"/>
                             <text text-anchor="middle" dominant-baseline="central" data-regions-tip></text>
                         </g>
                     </g>
                 </svg>
             </div>
 
-            <!-- Totals for the selected region (regions.js writes the name and the total).
-                 The numbers are the Figma placeholders; they come from the backend later. -->
-            <div class="regions-card">
-                <div class="regions-card-total">
-                    <p class="regions-card-label" data-regions-label>Respublika bo‘yicha</p>
-                    <p class="regions-card-value" data-regions-total>1 323</p>
-                    <p class="regions-card-caption">Jami ta’lim tashkilotlar</p>
+            <!-- Figma "Frame 1948757444": the regions menu and the map / chart switch over the card -->
+            <div class="regions-side">
+                <div class="regions-bar">
+                    <div class="dropdown regions-pick">
+                        <button type="button" class="regions-pick-toggle" data-bs-toggle="dropdown" aria-expanded="false">Barcha hududlar</button>
+                        <ul class="dropdown-menu regions-filter-menu">
+                            <li><button type="button" class="regions-filter-item" data-region="all">O’zbekiston Respublikasi</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-tk">Toshkent shahri</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-to">Toshkent viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-an">Andijon viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-bu">Buxoro viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-fa">Farg’ona viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-ji">Jizzax viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-ng">Namangan viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-nw">Navoiy viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-qa">Qashqadaryo viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-qr">Qoraqalpog’iston Respublikasi</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-sa">Samarqand viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-si">Sirdaryo viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-su">Surxondaryo viloyati</button></li>
+                            <li><button type="button" class="regions-filter-item" data-region="uz-xo">Xorazm viloyati</button></li>
+                        </ul>
+                    </div>
+                    <div class="regions-view" role="group" aria-label="Ko‘rinish">
+                        <span class="regions-view-glider" aria-hidden="true"></span>
+                        <button type="button" class="regions-view-btn is-active" data-view="map" aria-pressed="true">
+                            <img src="@/images/icon-map.svg" width="20" height="20" alt="">
+                            Xarita
+                        </button>
+                        <button type="button" class="regions-view-btn" data-view="chart" aria-pressed="false">
+                            <img src="@/images/icon-chart.svg" width="20" height="20" alt="">
+                            Diagramma
+                        </button>
+                    </div>
                 </div>
-                <div class="regions-card-list">
-                    <a href="#" class="regions-type">
-                        <span class="regions-type-icon"><img src="@/images/stats-icon-1.svg" width="28" height="28" alt=""></span>
-                        <span class="regions-type-text">
-                            <strong>115</strong>
-                            <span>O‘rta maxsus ta’lim</span>
+
+                <!-- Totals for the selected region (regions.js writes the name and the total).
+                     The numbers are the Figma placeholders; they come from the backend later. -->
+                <div class="regions-card">
+                    <div class="regions-card-total">
+                        <p class="regions-card-label" data-regions-label>Respublika bo‘yicha</p>
+                        <p class="regions-card-value" data-regions-total>1 323</p>
+                        <p class="regions-card-caption">Jami ta’lim tashkilotlar</p>
+                    </div>
+                    <div class="regions-card-list">
+                        <a href="#" class="regions-type">
+                            <span class="regions-type-icon"><img src="@/images/stats-icon-1.svg" width="28" height="28" alt=""></span>
+                            <span class="regions-type-text">
+                                <strong>115</strong>
+                                <span>O‘rta maxsus ta’lim</span>
+                            </span>
+                            <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
+                        </a>
+                        <a href="#" class="regions-type">
+                            <span class="regions-type-icon"><img src="@/images/stats-icon-2.svg" width="28" height="28" alt=""></span>
+                            <span class="regions-type-text">
+                                <strong>115</strong>
+                                <span>Oliy ta’lim</span>
+                            </span>
+                            <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
+                        </a>
+                        <a href="#" class="regions-type">
+                            <span class="regions-type-icon"><img src="@/images/stats-icon-3.svg" width="28" height="28" alt=""></span>
+                            <span class="regions-type-text">
+                                <strong>115</strong>
+                                <span>Oliy ta’limdan keyingi ta’lim</span>
+                            </span>
+                            <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
+                        </a>
+                        <a href="#" class="regions-type">
+                            <span class="regions-type-icon"><img src="@/images/stats-icon-4.svg" width="28" height="28" alt=""></span>
+                            <span class="regions-type-text">
+                                <strong>115</strong>
+                                <span>Kasbiy ta’lim</span>
+                            </span>
+                            <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
+                        </a>
+                        <a href="#" class="regions-type">
+                            <span class="regions-type-icon"><img src="@/images/stats-icon-5.svg" width="28" height="28" alt=""></span>
+                            <span class="regions-type-text">
+                                <strong>115</strong>
+                                <span>Malaka oshirish va qayta tayyorlash</span>
+                            </span>
+                            <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
+                        </a>
+                    </div>
+                    <div class="regions-update">
+                        <span class="regions-update-label">
+                            <img src="@/images/icon-calendar-light.svg" width="20" height="20" alt="">
+                            So‘nggi yangilanish:
                         </span>
-                        <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
-                    </a>
-                    <a href="#" class="regions-type">
-                        <span class="regions-type-icon"><img src="@/images/stats-icon-2.svg" width="28" height="28" alt=""></span>
-                        <span class="regions-type-text">
-                            <strong>115</strong>
-                            <span>Oliy ta’lim</span>
-                        </span>
-                        <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
-                    </a>
-                    <a href="#" class="regions-type">
-                        <span class="regions-type-icon"><img src="@/images/stats-icon-3.svg" width="28" height="28" alt=""></span>
-                        <span class="regions-type-text">
-                            <strong>115</strong>
-                            <span>Oliy ta’limdan keyingi ta’lim</span>
-                        </span>
-                        <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
-                    </a>
-                    <a href="#" class="regions-type">
-                        <span class="regions-type-icon"><img src="@/images/stats-icon-4.svg" width="28" height="28" alt=""></span>
-                        <span class="regions-type-text">
-                            <strong>115</strong>
-                            <span>Kasbiy ta’lim</span>
-                        </span>
-                        <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
-                    </a>
-                    <a href="#" class="regions-type">
-                        <span class="regions-type-icon"><img src="@/images/stats-icon-5.svg" width="28" height="28" alt=""></span>
-                        <span class="regions-type-text">
-                            <strong>115</strong>
-                            <span>Malaka oshirish va qayta tayyorlash</span>
-                        </span>
-                        <span class="regions-type-arrow"><img src="@/images/stats-arrow.svg" width="20" height="20" alt=""></span>
-                    </a>
-                </div>
-                <div class="regions-update">
-                    <span class="regions-update-label">
-                        <img src="@/images/icon-calendar-light.svg" width="20" height="20" alt="">
-                        So‘nggi yangilanish:
-                    </span>
-                    <span class="regions-update-date">07.12.2026</span>
+                        <span class="regions-update-date">07.12.2026</span>
+                    </div>
                 </div>
             </div>
+
+            <!-- the dashed line from the marker to the card (regions.js draws it) -->
+            <svg class="regions-link" aria-hidden="true">
+                <line data-regions-link-line/>
+                <circle r="4" data-regions-link-dot/>
+            </svg>
         </div>
 
-        <div class="regions-tabs" role="group" aria-label="Hududni tanlash">
-            <button type="button" class="regions-tab is-active" data-region="all">O’zbekiston Respublikasi</button>
-            <button type="button" class="regions-tab" data-region="uz-tk">Toshkent sh</button>
-            <button type="button" class="regions-tab" data-region="uz-fa">Farg’ona</button>
-            <button type="button" class="regions-tab" data-region="uz-to">Toshkent vil</button>
-            <button type="button" class="regions-tab" data-region="uz-qr">Qoraqalpog’iston R</button>
-            <button type="button" class="regions-tab" data-region="uz-bu">Buxoro</button>
-            <button type="button" class="regions-tab" data-region="uz-xo">Xorazm</button>
-            <button type="button" class="regions-tab" data-region="uz-nw">Navoiy</button>
-            <button type="button" class="regions-tab" data-region="uz-sa">Samarqand</button>
-            <button type="button" class="regions-tab" data-region="uz-qa">Qashqadaryo</button>
-            <button type="button" class="regions-tab" data-region="uz-su">Surxondaryo</button>
-            <button type="button" class="regions-tab" data-region="uz-ji">Jizzax</button>
-            <button type="button" class="regions-tab" data-region="uz-an">Andijon</button>
-            <button type="button" class="regions-tab" data-region="uz-ng">Namangan</button>
-            <button type="button" class="regions-tab" data-region="uz-si">Sirdaryo</button>
-        </div>
-
+        <!-- Diagramma: the bar chart and the accreditation card in place of the map (Figma frame "main v1" 2935:1823) -->
         <div class="regions-bottom">
         <div class="regions-table">
             <div class="regions-table-head">
@@ -284,6 +367,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
         </div>
 
