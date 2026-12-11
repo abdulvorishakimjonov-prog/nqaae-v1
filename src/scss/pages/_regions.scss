@@ -983,8 +983,57 @@
         }
     }
 
-    .section-aside {
-        max-width: 262px;
+    // the two asides share one cell; the hidden one keeps its room, so the head does not jump
+    &-aside {
+        display: grid;
+        place-items: end;
+
+        // under the head: from the left
+        @include devices(md) {
+            justify-items: start;
+        }
+
+        .section-aside {
+            grid-area: 1 / 1;
+            transition: opacity .4s ease, translate .5s cubic-bezier(.22, 1, .36, 1), visibility .4s;
+        }
+
+        // past .regions .section-aside (396px)
+        > .unis-aside-map {
+            max-width: 328px;
+        }
+
+        > .unis-aside-chart {
+            max-width: 262px;
+        }
+
+        &-chart {
+            opacity: 0;
+            visibility: hidden;
+            translate: 0 12px;
+        }
+    }
+
+    .regions[data-view="chart"] &-aside {
+        &-map {
+            opacity: 0;
+            visibility: hidden;
+            translate: 0 -12px;
+        }
+
+        &-chart {
+            opacity: 1;
+            visibility: visible;
+            translate: 0 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &-aside .section-aside,
+        &-item-logo,
+        &-item-logo img {
+            transition: none;
+        }
     }
 
     &-card {
@@ -1080,27 +1129,52 @@
         display: flex;
         gap: 10px;
 
+        // Xarita: a deep tile with the white logo; Diagramma: a white tile with the colour one.
+        // Both logos sit over each other and cross-fade with the tile when the view changes.
         &-logo {
-            display: flex;
+            --pad: 24px;
+            position: relative;
             flex: none;
             width: 156px;
-            padding: 20px;
             border: 1px solid var(--deep-line);
             border-radius: 16px;
-            background: white;
+            background: var(--deep-inner);
+            transition: background-color .5s ease;
 
             @include devices(xs) {
+                --pad: 14px;
                 width: 96px;
-                padding: 14px;
                 border-radius: 14px;
             }
 
-            // no height of its own, so a tall logo does not make the row taller than the card
+            // out of the flow, so a tall logo does not make the row taller than the card
             img {
-                width: 100%;
-                height: 0;
-                min-height: 100%;
+                position: absolute;
+                top: var(--pad);
+                left: var(--pad);
+                width: calc(100% - 2 * var(--pad));
+                height: calc(100% - 2 * var(--pad));
                 object-fit: contain;
+                transition: opacity .5s ease, scale .5s cubic-bezier(.22, 1, .36, 1);
+            }
+
+            &-colour {
+                opacity: 0;
+                scale: .9;
+            }
+        }
+
+        .regions[data-view="chart"] &-logo {
+            background: white;
+
+            .unis-item-logo-light {
+                opacity: 0;
+                scale: .9;
+            }
+
+            .unis-item-logo-colour {
+                opacity: 1;
+                scale: 1;
             }
         }
 

@@ -119,7 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---- 6. section heads and cards fade up in a stagger ----
     const cards = $$([
-        '.section-head', '.section-aside', '.quote-card', '.about-card', '.regions-card',
+        // the top 20 asides switch with the view in CSS: their shared box fades in instead
+        '.section-head', '.section-aside:not(.unis-aside > *)', '.unis-aside', '.quote-card', '.about-card', '.regions-card',
         '.regions-table', '.regions-accr', '.unis-card', '.news-card', '.video-card', '.link-card',
     ].join(','));
     if (cards.length) {
