@@ -693,7 +693,11 @@
             <div class="regions-table-head">
                 <div class="regions-table-heading">
                     <h3 class="regions-table-title">Hududlar kesimida statistika</h3>
-                    <p class="regions-table-text">14 ta hudud bo‘yicha jami ta’lim tashkilotlari soni taqqoslanishi</p>
+                    <ul class="regions-legend">
+                        <li>Yuqori ko‘rsatkich</li>
+                        <li class="regions-legend-mid">O‘rtacha ko‘rsatkich</li>
+                        <li class="regions-legend-low">Past ko‘rsatkich</li>
+                    </ul>
                 </div>
                 <div class="dropdown regions-filter">
                     <button type="button" class="regions-filter-toggle" data-bs-toggle="dropdown" aria-expanded="false">
@@ -711,80 +715,81 @@
                 </div>
             </div>
 
-            <!-- bar widths are the Figma ones (of 416px); the values come from the backend later -->
+            <!-- values and bar widths are the Figma ones (of 331px), coloured by level: teal high (default),
+                 --mid yellow, --low red; the backend sends them later -->
             <div class="regions-table-body">
                 <div class="regions-table-col">
-                    <button type="button" class="regions-row" data-region="uz-tk" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-tk" data-value="300">
                         <span class="regions-row-name">Toshkent sh</span>
-                        <span class="regions-row-bar"><span style="--value: 91.8%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 91.5%"></span></span>
+                        <span class="regions-row-value">300</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-fa" data-value="321">
+                    <button type="button" class="regions-row regions-row--mid" data-region="uz-fa" data-value="160">
                         <span class="regions-row-name">Farg’ona</span>
-                        <span class="regions-row-bar"><span style="--value: 33.1%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 49.5%"></span></span>
+                        <span class="regions-row-value">160</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-to" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-to" data-value="210">
                         <span class="regions-row-name">Toshkent vil</span>
-                        <span class="regions-row-bar"><span style="--value: 55.5%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 61.6%"></span></span>
+                        <span class="regions-row-value">210</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-bu" data-value="321">
+                    <button type="button" class="regions-row regions-row--mid" data-region="uz-bu" data-value="140">
                         <span class="regions-row-name">Buxoro</span>
-                        <span class="regions-row-bar"><span style="--value: 40.6%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 40.5%"></span></span>
+                        <span class="regions-row-value">140</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-qr" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-qr" data-value="195">
                         <span class="regions-row-name">Qoraqalpog’iston R</span>
-                        <span class="regions-row-bar"><span style="--value: 44%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 55.9%"></span></span>
+                        <span class="regions-row-value">195</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-xo" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-xo" data-value="205">
                         <span class="regions-row-name">Xorazm</span>
-                        <span class="regions-row-bar"><span style="--value: 48.8%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 57.4%"></span></span>
+                        <span class="regions-row-value">205</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-nw" data-value="321">
+                    <button type="button" class="regions-row regions-row--low" data-region="uz-nw" data-value="70">
                         <span class="regions-row-name">Navoiy</span>
-                        <span class="regions-row-bar"><span style="--value: 27.9%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 21.5%"></span></span>
+                        <span class="regions-row-value">70</span>
                     </button>
                 </div>
                 <div class="regions-table-col">
-                    <button type="button" class="regions-row" data-region="uz-sa" data-value="321">
+                    <button type="button" class="regions-row regions-row--low" data-region="uz-sa" data-value="100">
                         <span class="regions-row-name">Samarqand</span>
-                        <span class="regions-row-bar"><span style="--value: 30%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 29.9%"></span></span>
+                        <span class="regions-row-value">100</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-qa" data-value="321">
+                    <button type="button" class="regions-row regions-row--low" data-region="uz-qa" data-value="85">
                         <span class="regions-row-name">Qashqadaryo</span>
-                        <span class="regions-row-bar"><span style="--value: 26.5%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 26.6%"></span></span>
+                        <span class="regions-row-value">85</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-an" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-an" data-value="205">
                         <span class="regions-row-name">Andijon</span>
-                        <span class="regions-row-bar"><span style="--value: 63%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 62.8%"></span></span>
+                        <span class="regions-row-value">205</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-ng" data-value="321">
+                    <button type="button" class="regions-row regions-row--low" data-region="uz-ng" data-value="95">
                         <span class="regions-row-name">Namangan</span>
-                        <span class="regions-row-bar"><span style="--value: 30.5%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 27.8%"></span></span>
+                        <span class="regions-row-value">95</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-su" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-su" data-value="215">
                         <span class="regions-row-name">Surxondaryo</span>
                         <span class="regions-row-bar"><span style="--value: 65.6%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-value">215</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-ji" data-value="321">
+                    <button type="button" class="regions-row regions-row--mid" data-region="uz-ji" data-value="160">
                         <span class="regions-row-name">Jizzax</span>
-                        <span class="regions-row-bar"><span style="--value: 33.2%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 49.2%"></span></span>
+                        <span class="regions-row-value">160</span>
                     </button>
-                    <button type="button" class="regions-row" data-region="uz-si" data-value="321">
+                    <button type="button" class="regions-row" data-region="uz-si" data-value="215">
                         <span class="regions-row-name">Sirdaryo</span>
-                        <span class="regions-row-bar"><span style="--value: 65.4%"></span></span>
-                        <span class="regions-row-value">321</span>
+                        <span class="regions-row-bar"><span style="--value: 65.3%"></span></span>
+                        <span class="regions-row-value">215</span>
                     </button>
                 </div>
             </div>
@@ -839,14 +844,19 @@
                     <p class="section-label">Oliy ta’lim</p>
                     <h2 class="section-title">Top 20 oliygohlar</h2>
                 </div>
-                <p class="section-aside">Milliy reyting natijalariga ko‘ra eng yuqori ko‘rsatkichga ega bo‘lgan 20 ta oliy
-                    ta’lim tashkiloti.</p>
+                <div class="section-aside">
+                    <p>Ma’lumotlar BSI.UZ platformasi asosida shakllantirilgan.</p>
+                    <a href="#" class="btn-arrow btn-arrow--glass">
+                        Batafsil
+                        <span class="btn-arrow-icon"><img src="/images/icon-arrow-dark.svg" width="24" height="24" alt=""></span>
+                    </a>
+                </div>
             </div>
 
             <div class="unis-card" data-unis>
                 <div class="unis-tabs" role="tablist" aria-label="Fan yo‘nalishlari">
                     <button type="button" class="unis-tab is-active" role="tab" id="unis-tab-social" aria-controls="unis-social" aria-selected="true">
-                        Ijtimoiy fanlar <span class="unis-tab-count">9</span>
+                        Ijtimoiy fanlar <span class="unis-tab-count">11</span>
                     </button>
                     <button type="button" class="unis-tab" role="tab" id="unis-tab-medical" aria-controls="unis-medical" aria-selected="false" tabindex="-1">
                         Tibbiyot fanlar <span class="unis-tab-count">5</span>
@@ -872,7 +882,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="248" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="149" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">2</span>
                             <h3 class="unis-item-name">Osiyo xalqaro universiteti</h3>
@@ -905,7 +915,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="150" height="150" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">5</span>
                             <h3 class="unis-item-name">Aniq va ijtimoiy fanlar universiteti</h3>
@@ -916,7 +926,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="320" height="115" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="192" height="69" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">6</span>
                             <h3 class="unis-item-name">G.V.Plexanov nomli Rossiya iqtisodiyot universiteti</h3>
@@ -927,7 +937,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="192" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">7</span>
                             <h3 class="unis-item-name">Jahon iqtisodiyoti va diplomatiya universiteti</h3>
@@ -938,7 +948,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="320" height="207" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="192" height="124" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">8</span>
                             <h3 class="unis-item-name">Toshkent xalqaro Vestminster universiteti</h3>
@@ -949,7 +959,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="192" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">9</span>
                             <h3 class="unis-item-name">Axborot texnologiyalari va menejment universiteti</h3>
@@ -963,7 +973,7 @@
 
                 <ol class="unis-list" id="unis-medical" role="tabpanel" aria-labelledby="unis-tab-medical" hidden>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="248" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-2.png" width="149" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">1</span>
                             <h3 class="unis-item-name">Osiyo xalqaro universiteti</h3>
@@ -974,7 +984,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-5.png" width="150" height="150" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">2</span>
                             <h3 class="unis-item-name">Aniq va ijtimoiy fanlar universiteti</h3>
@@ -985,7 +995,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-7.png" width="192" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">3</span>
                             <h3 class="unis-item-name">Jahon iqtisodiyoti va diplomatiya universiteti</h3>
@@ -996,7 +1006,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="320" height="207" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-8.png" width="192" height="124" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">4</span>
                             <h3 class="unis-item-name">Toshkent xalqaro Vestminster universiteti</h3>
@@ -1007,7 +1017,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="320" height="320" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-9.png" width="192" height="192" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">5</span>
                             <h3 class="unis-item-name">Axborot texnologiyalari va menejment universiteti</h3>
@@ -1032,7 +1042,7 @@
                         </div>
                     </li>
                     <li class="unis-item">
-                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="320" height="115" alt="" loading="lazy"></span>
+                        <span class="unis-item-logo"><img src="/images/uni-6.png" width="192" height="69" alt="" loading="lazy"></span>
                         <div class="unis-item-body">
                             <span class="unis-item-rank" aria-hidden="true">2</span>
                             <h3 class="unis-item-name">G.V.Plexanov nomli Rossiya iqtisodiyot universiteti</h3>

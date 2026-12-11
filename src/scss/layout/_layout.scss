@@ -157,6 +157,7 @@
 // Button with an arrow tile on the right (Figma: "Agentlik haqida", "Batafsil", "Barchasi").
 //   .btn-arrow                    slate-100 button, dark arrow on a white tile
 //   .btn-arrow.btn-arrow--accent  brand gradient button, gradient arrow on a white tile
+//   .btn-arrow.btn-arrow--glass   frosted white/20% button on a dark block, dark arrow on a white tile
 // Hover: the arrow turns from the top right to the right (↗ -> →). On the slate button the white
 // tile fills with the brand gradient and the arrow turns white; on the accent one the tile stays
 // white and a light band runs over the gradient.
@@ -254,6 +255,20 @@
 
     &--accent &-icon {
         box-shadow: 0 2px 3px rgba(144, 161, 185, .5);
+    }
+
+    &--glass {
+        background: rgba(255, 255, 255, .2);
+        color: white;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        transition: background-color .3s ease, box-shadow .4s ease, scale .2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(255, 255, 255, .28);
+            color: white;
+        }
     }
 
     // the accent tile stays white: only the gradient arrow turns
