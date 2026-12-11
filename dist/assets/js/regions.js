@@ -1,6 +1,6 @@
 /* Home: regional statistics.
-   A region can be picked on the map, in the "Barcha hududlar" menu or in the bar chart; all
-   three stay in step. The picked region is painted with the brand gradient, its name moves
+   A region can be picked on the map or in the bar chart; "Barcha hududlar" goes back to the
+   whole country. The picked region is painted with the brand gradient, its name moves
    from the map into the tip over the marker, a dashed line runs from the marker to the card
    and the card shows its name and total ("O'zbekiston Respublikasi" = the whole country:
    nothing painted, the marker and the line hidden, the republic total back in the card).
@@ -16,7 +16,7 @@
 
     const areas = [...root.querySelectorAll('.regions-map-area')];
     const labels = [...root.querySelectorAll('.regions-map-labels [data-region]')];
-    const picks = [...root.querySelectorAll('.regions-pick [data-region]')];
+    const picks = [...root.querySelectorAll('.regions-pick')];
     const rows = [...root.querySelectorAll('.regions-row')];
     const marker = root.querySelector('.regions-map-marker');
     const label = root.querySelector('[data-regions-label]');
@@ -30,8 +30,17 @@
     const republic = { label: label.textContent, total: total.textContent };
     let current = 'all';
 
+    // the tip sits over the marker's dot (the dot's centre, in the map box)
+    const placeTip = () => {
+        const box = tip.parentElement.getBoundingClientRect();
+        const dot = marker.querySelector('circle').getBoundingClientRect();
+        tip.style.setProperty('--x', `${dot.left + dot.width / 2 - box.left}px`);
+        tip.style.setProperty('--y', `${dot.top + dot.height / 2 - box.top}px`);
+    };
+
     // the line: from the marker's dot to the card's left edge, 30px below its top (Figma)
     const drawLink = () => {
+        placeTip();
         const show = current !== 'all' && root.dataset.view !== 'chart' && getComputedStyle(link).display !== 'none';
         link.classList.toggle('is-visible', show);
         if (!show) return;
@@ -81,16 +90,12 @@
             const short = area.querySelector('title').textContent;
             const name = NAMES[region] || `${short} viloyati`;
             label.textContent = `${name} bo‘yicha`;
-            if (tip) {
-                tip.textContent = name;
-                const width = tip.getComputedTextLength() + 17;
-                const box = tip.previousElementSibling;
-                box.setAttribute('x', -width / 2);
-                box.setAttribute('width', width);
-            }
+            tip.textContent = name;
+            tip.classList.remove('is-hidden');
             total.textContent = row ? row.dataset.value : '';
         } else {
             marker.classList.add('is-hidden');
+            tip.classList.add('is-hidden');
             label.textContent = republic.label;
             total.textContent = republic.total;
         }

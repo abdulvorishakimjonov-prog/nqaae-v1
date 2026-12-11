@@ -595,38 +595,18 @@
                     <g class="regions-map-marker is-hidden" transform="translate(624 372.5)">
                         <rect class="regions-map-marker-ring" x="-9.444" y="-9.444" width="18.889" height="18.889" rx="9.444" stroke="white" stroke-width="1.111"/>
                         <circle r="5.926" fill="white"/>
-                        <!-- the region name over the dot (regions.js writes it and fits the box) -->
-                        <g class="regions-map-tip" transform="translate(0 -32.8)">
-                            <rect x="-60" y="-17.9" width="120" height="35.8" rx="6.8"/>
-                            <text text-anchor="middle" dominant-baseline="central" data-regions-tip></text>
-                        </g>
                     </g>
                 </svg>
+                <!-- the picked region's name over the marker (Figma "Frame 1948757357": frosted
+                     white/10%, blur 20); regions.js writes it and keeps it over the marker -->
+                <p class="regions-map-tip" data-regions-tip aria-live="polite"></p>
             </div>
 
             <!-- Figma "Frame 1948757444": the regions menu and the map / chart switch over the card -->
             <div class="regions-side">
                 <div class="regions-bar">
-                    <div class="dropdown regions-pick">
-                        <button type="button" class="regions-pick-toggle" data-bs-toggle="dropdown" aria-expanded="false">Barcha hududlar</button>
-                        <ul class="dropdown-menu regions-filter-menu">
-                            <li><button type="button" class="regions-filter-item" data-region="all">O’zbekiston Respublikasi</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-tk">Toshkent shahri</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-to">Toshkent viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-an">Andijon viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-bu">Buxoro viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-fa">Farg’ona viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-ji">Jizzax viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-ng">Namangan viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-nw">Navoiy viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-qa">Qashqadaryo viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-qr">Qoraqalpog’iston Respublikasi</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-sa">Samarqand viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-si">Sirdaryo viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-su">Surxondaryo viloyati</button></li>
-                            <li><button type="button" class="regions-filter-item" data-region="uz-xo">Xorazm viloyati</button></li>
-                        </ul>
-                    </div>
+                    <!-- back to the whole country -->
+                    <button type="button" class="regions-pick" data-region="all">Barcha hududlar</button>
                     <div class="regions-view" role="group" aria-label="Ko‘rinish">
                         <span class="regions-view-glider" aria-hidden="true"></span>
                         <button type="button" class="regions-view-btn is-active" data-view="map" aria-pressed="true">

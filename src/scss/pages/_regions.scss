@@ -91,6 +91,7 @@
     }
 
     &-map {
+        position: relative;
         flex: 1;
         min-width: 0;
         max-width: 1087px;
@@ -768,18 +769,34 @@
 }
 
 // ---- the label over the marker (Figma: dark glass tag "Toshkent viloyati")
-// Figma "Frame 1948757357": white/10% (frosted), white/15% border, radius 8, 16px text
+// Figma "Frame 1948757357": white/10% frosted (blur 20), white/15% border, radius 8, 16px text;
+// its bottom 17.5px over the marker's centre (regions.js sets --x / --y)
 .regions-map-tip {
-    rect {
-        fill: rgba(255, 255, 255, .1);
-        stroke: rgba(255, 255, 255, .15);
-        stroke-width: .85;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .1);
+    color: white;
+    white-space: nowrap;
+    pointer-events: none;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transform: translate(calc(var(--x, 0px) - 50%), calc(var(--y, 0px) - 100% - 17.5px));
+    transition: opacity .3s ease;
+    @include font($size: 16px, $line-height: 1.25);
+
+    &:empty,
+    &.is-hidden {
+        opacity: 0;
     }
 
-    text {
-        fill: white;
-        font-family: outfit, sans-serif;
-        font-size: 13.65px;
+    @include devices(sm) {
+        padding: 6px 8px;
+        font-size: 13px;
     }
 }
 
@@ -798,7 +815,8 @@
         flex-direction: column;
         align-items: stretch;
 
-        .regions-pick-toggle {
+        .regions-pick {
+            justify-content: center;
             width: 100%;
         }
 
@@ -809,8 +827,8 @@
     }
 }
 
-// the regions menu: a white/10% frosted button, 18px
-.regions-pick-toggle {
+// "Barcha hududlar": a white/10% frosted button, 18px (back to the whole country)
+.regions-pick {
     height: 44px;
     padding: 10px 12px;
     border-radius: 12px;
@@ -822,19 +840,13 @@
     transition: background-color .3s ease;
     @include font($size: 18px);
 
-    &:hover,
-    &[aria-expanded="true"] {
+    &:hover {
         background: rgba(255, 255, 255, .18);
     }
 
     @include devices(sm) {
         font-size: 16px;
     }
-}
-
-.regions-pick .regions-filter-menu {
-    max-height: 360px;
-    overflow-y: auto;
 }
 
 // Xarita / Diagramma: a white/10% track, the picked one in the brand gradient. With the script
